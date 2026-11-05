@@ -1,0 +1,159 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <!-- ── Dark Forest Page Hero ── -->
+  <section class="page-hero">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb" style="margin-bottom:1rem;">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Collections</span>
+        <span>/</span>
+        <span style="color:var(--gold-light); font-weight:600;"><%= category.name %></span>
+      </div>
+
+      <div class="page-hero-inner">
+        <div style="flex:1;">
+          <span class="badge" style="background:rgba(201,168,76,0.15); color:var(--gold-light); border-color:rgba(201,168,76,0.3); margin-bottom:0.65rem;">
+            <%= category.badge %>
+          </span>
+          <h1><%= category.icon %> <%= category.name %></h1>
+          <p class="page-hero-desc"><%= category.description %></p>
+        </div>
+
+        <!-- WhatsApp CTA on hero -->
+        <a
+          href="https://wa.me/<%= shop.whatsapp.replace(/[^0-9]/g, '') %>?text=<%= encodeURIComponent('Hello Guntur Flowers & Events, I am interested in your ' + category.name + ' collection.') %>"
+          class="btn btn-whatsapp"
+          target="_blank"
+          rel="noopener"
+          style="flex-shrink:0; align-self:flex-end;"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.983.536 1.761.78 2.791.78h.005c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.768c0 5.523-4.477 10-10 10-1.748 0-3.385-.45-4.819-1.238l-4.181 1.096 1.115-4.081c-.886-1.503-1.385-3.255-1.385-5.127 0-5.523 4.477-10 10-10s10 4.477 10 10z"/>
+          </svg>
+          Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="padding-top:0; padding-bottom:3.5rem;">
+    <!-- Category Switcher Pills -->
+    <nav class="category-pills-bar" aria-label="Switch collection">
+      <% categories.forEach(function(c) { %>
+        <a href="/category/<%= c.slug %>" class="category-pill <%= c.slug === category.slug ? 'active' : '' %>">
+          <span><%= c.icon %></span>
+          <span><%= c.name %></span>
+        </a>
+      <% }); %>
+    </nav>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="filter-toolbar">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="search"
+          id="gallery-search-input"
+          class="search-input"
+          placeholder="Search <%= category.name.toLowerCase() %> (e.g. rose, jasmine, grand)..."
+          value="<%= search %>"
+        />
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span style="font-size:0.85rem; color:var(--text-muted);">
+          <strong><%= totalPhotos %></strong> Photos
+        </span>
+        <select id="gallery-sort-select" class="sort-select" aria-label="Sort Photos">
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest First</option>
+          <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest First</option>
+          <option value="title"  <%= sort === 'title'  ? 'selected' : '' %>>Title (A–Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Grid -->
+    <% if (photos && photos.length > 0) { %>
+      <section
+        class="photo-gallery-grid"
+        id="photo-gallery-grid"
+        data-category-slug="<%= category.slug %>"
+        data-current-page="<%= currentPage %>"
+        data-total-pages="<%= totalPages %>"
+        data-total-photos="<%= totalPhotos %>"
+      >
+        <% photos.forEach(function(photo, index) { %>
+          <div
+            class="photo-item photo-item-fade"
+            data-index="<%= index %>"
+            data-id="<%= photo.id %>"
+            tabindex="0"
+            role="button"
+            aria-label="View photo <%= photo.title %>"
+            style="animation-delay: <%= Math.min(index * 0.04, 0.5) %>s;"
+          >
+            <img
+              src="<%= photo.thumbnailUrl %>"
+              alt="<%= photo.title || 'Guntur Flowers Design' %>"
+              loading="lazy"
+              width="400"
+              height="400"
+            />
+            <div class="photo-item-overlay">
+              <span class="photo-item-title"><%= photo.title %></span>
+              <span class="photo-tap-hint">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Tap to expand
+              </span>
+            </div>
+          </div>
+        <% }); %>
+      </section>
+
+      <!-- Load More -->
+      <% if (hasMore) { %>
+        <div class="load-more-wrap">
+          <button type="button" class="btn btn-forest load-more-btn" id="load-more-btn">
+            <span>Load More Photos</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      <% } %>
+
+    <% } else { %>
+      <!-- Empty State -->
+      <div style="text-align:center; padding:5rem 1rem; background:var(--ivory-warm); border-radius:20px; border:1px dashed var(--border-gold); margin:2rem 0;">
+        <div style="font-size:3.5rem; margin-bottom:0.85rem;">🌸</div>
+        <h3 style="font-family:var(--font-serif); font-size:1.5rem; color:var(--forest-dark); margin-bottom:0.5rem;">No Photos Found</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); max-width:400px; margin:0 auto 1.5rem; line-height:1.6;">
+          <% if (search) { %>
+            No photos match your search for "<%= search %>". Try searching for roses, jasmine, mandapam, or malalu.
+          <% } else { %>
+            No photos have been uploaded to this collection yet. Check back soon!
+          <% } %>
+        </p>
+        <% if (search) { %>
+          <a href="/category/<%= category.slug %>" class="btn btn-secondary btn-sm">Clear Search</a>
+        <% } %>
+        <a href="/" class="btn btn-forest btn-sm" style="margin-left:0.5rem;">Back to Collections</a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<!-- Initial Photos JSON for viewer -->
+<script type="application/json" id="initial-photos-data">
+  <%- JSON.stringify(photos) %>
+</script>
+
+<!-- Lightbox Viewer -->
+<%- include('partials/viewer') %>
+
+<%- include('partials/footer') %>

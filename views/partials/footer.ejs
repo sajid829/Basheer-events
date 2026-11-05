@@ -1,0 +1,150 @@
+<!-- Floating Quick Contact Buttons -->
+<div class="floating-actions" aria-label="Quick Contact">
+  <a
+    href="https://wa.me/<%= shop.whatsapp.replace(/[^0-9]/g, '') %>?text=<%= encodeURIComponent('Hello Guntur Flowers & Events, I am browsing your catalog and would like assistance.') %>"
+    class="floating-btn wa"
+    target="_blank"
+    rel="noopener"
+    title="Chat on WhatsApp"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.983.536 1.761.78 2.791.78h.005c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.768c0 5.523-4.477 10-10 10-1.748 0-3.385-.45-4.819-1.238l-4.181 1.096 1.115-4.081c-.886-1.503-1.385-3.255-1.385-5.127 0-5.523 4.477-10 10-10s10 4.477 10 10z"/>
+    </svg>
+  </a>
+
+  <a
+    href="tel:<%= shop.phone.replace(/[^0-9+]/g, '') %>"
+    class="floating-btn call"
+    title="Call Shop"
+    aria-label="Call shop"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- QR Code Modal -->
+<div class="qr-modal" id="qr-share-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+  <div class="qr-modal-card">
+    <button type="button" class="qr-modal-close" id="qr-modal-close" aria-label="Close">&times;</button>
+    <div style="font-size:2rem; margin-bottom:0.5rem;">🌸</div>
+    <h3 id="qr-modal-title" style="font-family:var(--font-serif); font-size:1.35rem; color:var(--forest-dark); margin-bottom:0.3rem;">Scan Our Catalog</h3>
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem; line-height:1.55;">
+      Point your smartphone camera to browse all our floral collections on your phone!
+    </p>
+    <div style="display:flex; justify-content:center; margin-bottom:1.25rem;">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fgunturflowers.com%2Fwelcome"
+        alt="Catalog QR Code"
+        width="180"
+        height="180"
+        style="border-radius:12px; border:3px solid var(--gold-border); padding:5px; background:#fff;"
+      />
+    </div>
+    <div style="font-size:0.78rem; color:var(--text-light); font-weight:500;">
+      <%= shop.name %> &bull; Guntur, Andhra Pradesh
+    </div>
+  </div>
+</div>
+
+<!-- Main Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <h3>🌺 <%= shop.name %></h3>
+        <p><%= shop.tagline %></p>
+        <p style="margin-top:0.85rem;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <%= shop.address %>
+        </p>
+        <p style="margin-top:0.5rem;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:<%= shop.phone %>" style="color:rgba(253,246,227,0.8);"><%= shop.phone %></a>
+        </p>
+        <!-- Open hours -->
+        <p style="margin-top:0.5rem; font-size:0.8rem; color:rgba(253,246,227,0.5);">
+          ⏰ Open All 7 Days: 5:00 AM – 10:00 PM
+        </p>
+      </div>
+
+      <!-- Collections Column -->
+      <div class="footer-col">
+        <h4>Browse Collections</h4>
+        <ul class="footer-links">
+          <li><a href="/category/flowers">🌸 Fresh Flowers</a></li>
+          <li><a href="/category/hair-decoration">✨ Bridal Poola Jada</a></li>
+          <li><a href="/category/wedding-garlands">💐 Wedding Garlands</a></li>
+          <li><a href="/category/bouquet">🌹 Hand-tied Bouquets</a></li>
+          <li><a href="/category/birthday-decorations">🎉 Birthday Decorations</a></li>
+          <li><a href="/category/wedding-decoration">💍 Mandapam &amp; Stages</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Actions Column -->
+      <div class="footer-col">
+        <h4>Quick Connect</h4>
+        <p style="font-size:0.85rem; color:rgba(253,246,227,0.55); line-height:1.65; margin-bottom:1rem;">
+          <strong style="color:rgba(253,246,227,0.8);">Special Muhurtham orders</strong><br>
+          accepted for early morning ceremonies.<br>Call us a day before.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:0.65rem;">
+          <a
+            href="https://wa.me/<%= shop.whatsapp.replace(/[^0-9]/g, '') %>?text=<%= encodeURIComponent('Hello Guntur Flowers & Events, I would like to place an order.') %>"
+            class="btn btn-whatsapp btn-sm"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.983.536 1.761.78 2.791.78h.005c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.768c0 5.523-4.477 10-10 10-1.748 0-3.385-.45-4.819-1.238l-4.181 1.096 1.115-4.081c-.886-1.503-1.385-3.255-1.385-5.127 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
+            WhatsApp Order
+          </a>
+          <a href="/contact" class="btn btn-secondary btn-sm" style="color:rgba(253,246,227,0.8); border-color:rgba(253,246,227,0.3);">
+            View Map &amp; Directions
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      &copy; <%= new Date().getFullYear() %> <%= shop.name %>. Handcrafted with devotion in Guntur, Andhra Pradesh.
+    </div>
+  </div>
+</footer>
+
+<!-- Core Scripts -->
+<script src="/js/viewer.js"></script>
+<script src="/js/catalog.js"></script>
+
+<script>
+// ── Mobile Nav Toggle ──
+const mobileToggle = document.getElementById('mobile-nav-toggle');
+const mobileNav    = document.getElementById('mobile-nav-menu');
+if (mobileToggle && mobileNav) {
+  mobileToggle.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+}
+
+// ── QR Modal ──
+const qrModal    = document.getElementById('qr-share-modal');
+const qrClose    = document.getElementById('qr-modal-close');
+const qrOpeners  = document.querySelectorAll('.open-qr-modal');
+
+qrOpeners.forEach(btn => {
+  btn.addEventListener('click', () => { if(qrModal) qrModal.classList.add('open'); });
+});
+if (qrClose) qrClose.addEventListener('click', () => qrModal.classList.remove('open'));
+if (qrModal) qrModal.addEventListener('click', e => {
+  if (e.target === qrModal) qrModal.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && qrModal) qrModal.classList.remove('open');
+});
+</script>
+</body>
+</html>

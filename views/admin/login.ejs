@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0f2b48">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Portal | <%= shop.name %></title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      background-color: #f1f5f9;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(15, 43, 72, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.06) 0%, transparent 40%);
+    }
+
+    .admin-login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 
+        0 20px 45px -10px rgba(15, 43, 72, 0.2),
+        0 4px 10px rgba(15, 43, 72, 0.05);
+      padding: 2.5rem 2rem;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: #f8fafc;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .alert-box {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .alert-danger {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .alert-success {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .alert-info {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-login-card">
+    <div style="text-align: center; margin-bottom: 1.75rem;">
+      <img 
+        src="/images/logo.svg" 
+        alt="Logo" 
+        width="56" 
+        height="56" 
+        style="margin: 0 auto 0.75rem;"
+      />
+      <h1 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.25rem;">
+        Staff Administration
+      </h1>
+      <p style="font-size: 0.82rem; color: var(--text-muted);">
+        Private portal for managing photos and catalog collections
+      </p>
+    </div>
+
+    <% if (notice) { %>
+      <div class="alert-box alert-<%= notice.type %>">
+        <span><%= notice.type === 'danger' ? '⚠️' : 'ℹ️' %></span>
+        <span><%= notice.text %></span>
+      </div>
+    <% } %>
+
+    <form action="/admin-login" method="POST">
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          required 
+          autocomplete="username" 
+          placeholder="Admin username" 
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          required 
+          autocomplete="current-password" 
+          placeholder="Admin password" 
+          class="form-input"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 0.98rem; margin-top: 0.5rem;">
+        <span>Sign In to Admin Panel</span>
+        <span>&rarr;</span>
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.75rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+      <a href="/" style="font-size: 0.82rem; color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">
+        <span>&larr;</span>
+        <span>Back to Shop Catalog</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

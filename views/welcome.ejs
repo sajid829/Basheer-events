@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1a3d2b">
+  <title><%= typeof title !== 'undefined' ? title : 'Welcome | Guntur Flowers and Events' %></title>
+
+  <!-- Google Fonts: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+
+  <style>
+    /* Welcome page inline overrides */
+    body { background: #0d2218; }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Backdrop -->
+  <div class="animated-floral-scene" aria-hidden="true">
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Gold ambient orbs -->
+    <div class="floating-blossoms">
+      <div class="blossom-bubble"></div>
+      <div class="blossom-bubble"></div>
+      <div class="blossom-bubble"></div>
+    </div>
+
+    <!-- Botanical Stems at Bottom -->
+    <div class="swaying-garden-bottom">
+      <svg class="garden-stem sway-1" width="110" height="150" viewBox="0 0 100 150" fill="none">
+        <path d="M50 150 C 50 90 20 40 45 10" stroke="#2a5c40" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="45" cy="10" r="13" fill="#c9a84c" opacity="0.7"/>
+        <circle cx="45" cy="10" r="5" fill="#fdf6e3"/>
+        <ellipse cx="32" cy="72" rx="13" ry="6" fill="#1a3d2b" transform="rotate(-30 32 72)"/>
+      </svg>
+
+      <svg class="garden-stem sway-2" width="140" height="170" viewBox="0 0 100 170" fill="none">
+        <path d="M50 170 C 50 110 80 50 55 15" stroke="#1a3d2b" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="55" cy="15" r="17" fill="#8b6914"/>
+        <circle cx="55" cy="15" r="8" fill="#c9a84c"/>
+        <circle cx="55" cy="15" r="3.5" fill="#fdf6e3"/>
+        <ellipse cx="68" cy="80" rx="16" ry="7" fill="#2a5c40" transform="rotate(35 68 80)"/>
+      </svg>
+
+      <svg class="garden-stem sway-3" width="105" height="135" viewBox="0 0 100 135" fill="none">
+        <path d="M50 135 C 50 80 30 30 50 10" stroke="#2a5c40" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="50" cy="10" r="12" fill="#c9a84c" opacity="0.8"/>
+        <circle cx="50" cy="10" r="5" fill="#0d2218"/>
+        <ellipse cx="38" cy="62" rx="11" ry="6" fill="#1a3d2b" transform="rotate(-25 38 62)"/>
+      </svg>
+
+      <svg class="garden-stem sway-1" width="125" height="165" viewBox="0 0 100 165" fill="none">
+        <path d="M50 165 C 50 100 70 40 50 12" stroke="#1a3d2b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="12" r="15" fill="#8b6914"/>
+        <circle cx="50" cy="12" r="7" fill="#e8c96e"/>
+        <ellipse cx="62" cy="88" rx="14" ry="7" fill="#2a5c40" transform="rotate(30 62 88)"/>
+      </svg>
+
+      <svg class="garden-stem sway-2" width="95" height="120" viewBox="0 0 100 120" fill="none">
+        <path d="M50 120 C 50 75 25 35 50 8" stroke="#2a5c40" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="8" r="10" fill="#c9a84c" opacity="0.7"/>
+        <circle cx="50" cy="8" r="4" fill="#fdf6e3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Welcome Card -->
+  <main class="welcome-page-wrap" id="welcome-wrap">
+    <div class="glass-welcome-card" id="welcome-card">
+      <!-- Logo -->
+      <div class="welcome-logo-badge">
+        <img
+          src="/images/logo.svg"
+          alt="Guntur Flowers and Events Logo"
+          width="72"
+          height="72"
+        />
+      </div>
+
+      <!-- Title -->
+      <h1 class="welcome-title"><%= shop.name %></h1>
+
+      <!-- Gold divider -->
+      <div class="welcome-divider">
+        <span class="welcome-divider-gem">✦</span>
+      </div>
+
+      <!-- Tagline -->
+      <p class="welcome-tagline"><%= shop.tagline %></p>
+
+      <!-- CTA -->
+      <div>
+        <a href="/" class="btn btn-primary btn-lg">
+          Enter Collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Location badge -->
+      <div style="margin-top:2rem; font-size:0.75rem; color:rgba(201,168,76,0.55); font-weight:500; letter-spacing:0.12em; text-transform:uppercase;">
+        Guntur, Andhra Pradesh &bull; Est. Since 1995
+      </div>
+    </div>
+  </main>
+
+  <!-- Petal canvas engine -->
+  <script src="/js/petals.js"></script>
+
+  <!-- 3D parallax on welcome card -->
+  <script>
+    (function() {
+      const card = document.getElementById('welcome-card');
+      const wrap = document.getElementById('welcome-wrap');
+      if (!card || !wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      wrap.addEventListener('mousemove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width / 2);
+        const dy = (e.clientY - cy) / (rect.height / 2);
+        const tX = -dy * 5;
+        const tY = dx * 5;
+        card.style.transform = `rotateX(${tX.toFixed(2)}deg) rotateY(${tY.toFixed(2)}deg) translateZ(8px)`;
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0) rotateY(0) translateZ(0)';
+      });
+    })();
+  </script>
+</body>
+</html>

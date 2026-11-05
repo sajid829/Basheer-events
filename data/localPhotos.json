@@ -1,0 +1,560 @@
+[
+  {
+    "_id": "local_1793608600011_15",
+    "id": "local_1793608600011_15",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608590/guntur-flowers-catalog/xdvidghdql7uxdcusfdc.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/xdvidghdql7uxdcusfdc",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600011_604",
+    "id": "local_1793608600011_604",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608593/guntur-flowers-catalog/scusxng2bezd63erhdyw.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/scusxng2bezd63erhdyw",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600011_763",
+    "id": "local_1793608600011_763",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608593/guntur-flowers-catalog/fnxvqglszkbdomcxvjmo.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/fnxvqglszkbdomcxvjmo",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600011_59",
+    "id": "local_1793608600011_59",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608594/guntur-flowers-catalog/il9n1hxavgq89iqlcpih.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/il9n1hxavgq89iqlcpih",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600011_761",
+    "id": "local_1793608600011_761",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608594/guntur-flowers-catalog/pai7su8tpbfcjujwkypc.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/pai7su8tpbfcjujwkypc",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600012_224",
+    "id": "local_1793608600012_224",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608593/guntur-flowers-catalog/trgu1wcgyprxvzfis5sx.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/trgu1wcgyprxvzfis5sx",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600012_335",
+    "id": "local_1793608600012_335",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608595/guntur-flowers-catalog/quv6g0y8wgxr7xc4nk9d.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/quv6g0y8wgxr7xc4nk9d",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600012_476",
+    "id": "local_1793608600012_476",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608594/guntur-flowers-catalog/maeb6ghyrfgezbwwwrm8.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/maeb6ghyrfgezbwwwrm8",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793608600012_902",
+    "id": "local_1793608600012_902",
+    "title": "Floral Design",
+    "category": "wedding-decoration",
+    "imageUrl": "https://res.cloudinary.com/kowgw8r0/image/upload/v1793608593/guntur-flowers-catalog/etdlbrq2zuliivrmsrrz.jpg",
+    "cloudinaryPublicId": "guntur-flowers-catalog/etdlbrq2zuliivrmsrrz",
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-11-02T08:36:40.007Z"
+  },
+  {
+    "_id": "local_1793257177478_508",
+    "id": "local_1793257177478_508",
+    "title": "Floral Design",
+    "category": "flowers",
+    "imageUrl": "/uploads/flower-1793257177449-733484149.jpg",
+    "cloudinaryPublicId": null,
+    "description": "",
+    "tags": [],
+    "createdAt": "2026-10-29T06:59:37.475Z"
+  },
+  {
+    "_id": "local_2",
+    "id": "local_2",
+    "title": "Fragrant Jasmine (Mallepuvvu) Strands",
+    "category": "flowers",
+    "imageUrl": "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Tightly woven pure white jasmine buds with rich traditional scent.",
+    "tags": [
+      "jasmine",
+      "mallepuvvu",
+      "fragrant",
+      "white"
+    ],
+    "createdAt": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "_id": "local_5",
+    "id": "local_5",
+    "title": "Exotic Chrysanthemums (Chamanthi)",
+    "category": "flowers",
+    "imageUrl": "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Golden yellow and maroon chamanthi bunches for home decoration.",
+    "tags": [
+      "chrysanthemum",
+      "chamanthi",
+      "yellow",
+      "puja"
+    ],
+    "createdAt": "2026-09-05T00:00:00.000Z"
+  },
+  {
+    "_id": "local_6",
+    "id": "local_6",
+    "title": "Tuberose (Sugandharaj) Flower Sticks",
+    "category": "flowers",
+    "imageUrl": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Long aromatic single and double tuberose stems with natural floral perfume.",
+    "tags": [
+      "tuberose",
+      "fragrant",
+      "white",
+      "vase"
+    ],
+    "createdAt": "2026-09-06T00:00:00.000Z"
+  },
+  {
+    "_id": "local_12",
+    "id": "local_12",
+    "title": "Double-Layered Jasmine & Red Rose Veni",
+    "category": "hair-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Thick fragrant mallepuvvu veni accented with a border of miniature ruby red rosebuds.",
+    "tags": [
+      "veni",
+      "jasmine",
+      "rose",
+      "bun"
+    ],
+    "createdAt": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "_id": "local_14",
+    "id": "local_14",
+    "title": "Gold Kundan & Rose Petal Jada Billalu",
+    "category": "hair-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Intricately handcrafted poola jada with peacock motifs and red rose petal embroidery.",
+    "tags": [
+      "kundan",
+      "peacock",
+      "royal",
+      "bridal"
+    ],
+    "createdAt": "2026-09-04T00:00:00.000Z"
+  },
+  {
+    "_id": "local_21",
+    "id": "local_21",
+    "title": "Royal Rose Petal Twist Kalyana Malalu",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Signature bridal garland pair crafted with densely layered rose petals in spiral finish with pearl borders.",
+    "tags": [
+      "kalyanam",
+      "rose petal",
+      "wedding",
+      "royal"
+    ],
+    "createdAt": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "_id": "local_22",
+    "id": "local_22",
+    "title": "Sacred Lotus Bud & Jasmine Pellikoduku Mala",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Auspicious pair combining baby pink lotus blooms and fresh thick mallepuvvu cords.",
+    "tags": [
+      "lotus",
+      "pellikoduku",
+      "pellikoothuru",
+      "telugu-wedding"
+    ],
+    "createdAt": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "_id": "local_23",
+    "id": "local_23",
+    "title": "Exotic Purple Thai Orchid Designer Mala",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Modern lightweight reception garland woven with imported purple orchids and gold bead piping.",
+    "tags": [
+      "orchid",
+      "reception",
+      "modern",
+      "lightweight"
+    ],
+    "createdAt": "2026-09-03T00:00:00.000Z"
+  },
+  {
+    "_id": "local_24",
+    "id": "local_24",
+    "title": "Pure White Jasmine & Gold Tissue Ribbon Garland",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Elegantly simple traditional garland highlighting the pure aroma of premium Guntur jasmine.",
+    "tags": [
+      "white",
+      "pure",
+      "jasmine",
+      "traditional"
+    ],
+    "createdAt": "2026-09-04T00:00:00.000Z"
+  },
+  {
+    "_id": "local_26",
+    "id": "local_26",
+    "title": "Pastel Peach & Cream Rose Bridal Garland",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Gentle pastel aesthetic matching modern designer lehengas and Kanjeevaram sarees.",
+    "tags": [
+      "pastel",
+      "peach",
+      "cream",
+      "designer"
+    ],
+    "createdAt": "2026-09-06T00:00:00.000Z"
+  },
+  {
+    "_id": "local_27",
+    "id": "local_27",
+    "title": "Green Button Mum & White Rose Ring Garland",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1589244159943-460088ed5c92?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Refreshing mint green and pearl white aesthetic favored for daytime muhurthams.",
+    "tags": [
+      "mint green",
+      "muhurtham",
+      "day wedding",
+      "fresh"
+    ],
+    "createdAt": "2026-09-07T00:00:00.000Z"
+  },
+  {
+    "_id": "local_29",
+    "id": "local_29",
+    "title": "Ombré Pink & White Rose Petal Malas",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Smooth gradient color transition from rich crimson to pale pink and ivory.",
+    "tags": [
+      "ombre",
+      "gradient",
+      "rose petal",
+      "romantic"
+    ],
+    "createdAt": "2026-09-09T00:00:00.000Z"
+  },
+  {
+    "_id": "local_30",
+    "id": "local_30",
+    "title": "Royal Carnation & Golden Zari Pendant Mala",
+    "category": "wedding-garlands",
+    "imageUrl": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Premium heavyweight garland with handcrafted zari tassels and crystal accents.",
+    "tags": [
+      "royal",
+      "zari",
+      "pendant",
+      "luxury"
+    ],
+    "createdAt": "2026-09-10T00:00:00.000Z"
+  },
+  {
+    "_id": "local_31",
+    "id": "local_31",
+    "title": "Velvet Red Rose Anniversary Bouquet",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "50 premium long-stem Dutch red roses wrapped in matte black and gold foil paper with satin bow.",
+    "tags": [
+      "red roses",
+      "anniversary",
+      "love",
+      "luxury"
+    ],
+    "createdAt": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "_id": "local_32",
+    "id": "local_32",
+    "title": "Exotic White Lily & Blue Orchid Presentation Bunch",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Fragrant Asiatic lilies paired with electric blue dendrobium orchids for VIP guest welcome.",
+    "tags": [
+      "lily",
+      "blue orchid",
+      "welcome",
+      "vip"
+    ],
+    "createdAt": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "_id": "local_33",
+    "id": "local_33",
+    "title": "Sunflower Sunshine Celebration Bouquet",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Cheerful bright yellow sunflowers nestled among eucalyptus greens and yellow solidago.",
+    "tags": [
+      "sunflower",
+      "birthday",
+      "cheerful",
+      "yellow"
+    ],
+    "createdAt": "2026-09-03T00:00:00.000Z"
+  },
+  {
+    "_id": "local_36",
+    "id": "local_36",
+    "title": "Elegant White Rose & Baby’s Breath Hand-Tied Bunch",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Timeless white bridal bouquet wrapped with sheer white lace and pearl pins.",
+    "tags": [
+      "white roses",
+      "bridal bouquet",
+      "minimalist",
+      "pure"
+    ],
+    "createdAt": "2026-09-06T00:00:00.000Z"
+  },
+  {
+    "_id": "local_37",
+    "id": "local_37",
+    "title": "Tropical Bird of Paradise & Anthurium Arrangement",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Striking architectural flower bunch ideal for corporate inaugurations and stage presentations.",
+    "tags": [
+      "tropical",
+      "anthurium",
+      "corporate",
+      "modern"
+    ],
+    "createdAt": "2026-09-07T00:00:00.000Z"
+  },
+  {
+    "_id": "local_38",
+    "id": "local_38",
+    "title": "Heart-Shaped Red Rose Luxury Box Bouquet",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Signature heart box filled with 40 fresh red roses and Ferrero Rocher chocolates.",
+    "tags": [
+      "heart box",
+      "luxury",
+      "valentines",
+      "roses"
+    ],
+    "createdAt": "2026-09-08T00:00:00.000Z"
+  },
+  {
+    "_id": "local_39",
+    "id": "local_39",
+    "title": "Lavender & White Daisy Garden Handful",
+    "category": "bouquet",
+    "imageUrl": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Sweet rustic wildflowers wrapped in eco-friendly burlap and jute string.",
+    "tags": [
+      "rustic",
+      "wildflowers",
+      "lavender",
+      "daisy"
+    ],
+    "createdAt": "2026-09-09T00:00:00.000Z"
+  },
+  {
+    "_id": "local_41",
+    "id": "local_41",
+    "title": "Magical Pastel Rainbow Ring Backdrop",
+    "category": "birthday-decorations",
+    "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "8-foot golden circular ring with organic pastel balloon garland, fresh floral bunches, and LED neon name sign.",
+    "tags": [
+      "balloon arch",
+      "ring backdrop",
+      "neon sign",
+      "pastel"
+    ],
+    "createdAt": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "_id": "local_42",
+    "id": "local_42",
+    "title": "Royal Prince Blue & Gold 1st Birthday Stage",
+    "category": "birthday-decorations",
+    "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Crowning throne chair with navy blue, metallic chrome gold balloons, and matching floral plinths.",
+    "tags": [
+      "1st birthday",
+      "royal",
+      "blue",
+      "gold"
+    ],
+    "createdAt": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "_id": "local_44",
+    "id": "local_44",
+    "title": "Princess Pink Castle Arch & Shimmer Wall",
+    "category": "birthday-decorations",
+    "imageUrl": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Sparkling silver shimmer sequin backdrop with baby pink floral arches and custom castle cutouts.",
+    "tags": [
+      "princess",
+      "pink",
+      "shimmer",
+      "castle"
+    ],
+    "createdAt": "2026-09-04T00:00:00.000Z"
+  },
+  {
+    "_id": "local_52",
+    "id": "local_52",
+    "title": "Lush English Rose & Hydrangea Reception Stage",
+    "category": "wedding-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Modern 40-foot wide floral wall backdrop with creamy hydrangeas, blush English roses, and warm ambient uplighting.",
+    "tags": [
+      "reception",
+      "floral wall",
+      "hydrangea",
+      "luxury"
+    ],
+    "createdAt": "2026-09-02T00:00:00.000Z"
+  },
+  {
+    "_id": "local_53",
+    "id": "local_53",
+    "title": "Grand Royal Entrance Arch with Jasmine Canopies",
+    "category": "wedding-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Triumphal floral arch welcoming wedding guests with fragrant cascading flower droplets.",
+    "tags": [
+      "entrance",
+      "arch",
+      "jasmine",
+      "royal"
+    ],
+    "createdAt": "2026-09-03T00:00:00.000Z"
+  },
+  {
+    "_id": "local_54",
+    "id": "local_54",
+    "title": "Mehendi & Sangeet Yellow Marigold Canopy Setup",
+    "category": "wedding-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Vibrant outdoor lawn tent with bright yellow marigold curtains, colorful bolsters, and floral swings.",
+    "tags": [
+      "mehendi",
+      "sangeet",
+      "marigold canopy",
+      "haldi"
+    ],
+    "createdAt": "2026-09-04T00:00:00.000Z"
+  },
+  {
+    "_id": "local_58",
+    "id": "local_58",
+    "title": "Crystal Chandelier & Floral Hanging Dome",
+    "category": "wedding-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Dramatic ceiling installation featuring suspended floral rings entwined with crystal prism drops.",
+    "tags": [
+      "chandeliers",
+      "ceiling",
+      "crystals",
+      "luxury"
+    ],
+    "createdAt": "2026-09-08T00:00:00.000Z"
+  },
+  {
+    "_id": "local_59",
+    "id": "local_59",
+    "title": "Golden Shanku Chakra & Namam Traditional Backdrop",
+    "category": "wedding-decoration",
+    "imageUrl": "https://images.unsplash.com/photo-1587574293340-e0011c4e8ecf?auto=format&fit=crop&w=1200&q=80",
+    "cloudinaryPublicId": null,
+    "description": "Sacred Tirupati Venkateswara motif backdrop crafted in brass and framed with fresh red & yellow blossoms.",
+    "tags": [
+      "shanku chakra",
+      "venkateswara",
+      "spiritual",
+      "mandap"
+    ],
+    "createdAt": "2026-09-09T00:00:00.000Z"
+  }
+]
