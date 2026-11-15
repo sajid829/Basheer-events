@@ -1,18 +1,19 @@
 /**
- * Cloudinary & Multer Upload Configuration
- * Automatically switches between Cloudinary cloud storage and local disk storage
- * depending on whether Cloudinary credentials have been filled in .env.
+ * Cloudinary Configuration
+ * Images are uploaded directly from the browser using a signed upload signature.
+ * The server never receives image file data, so Vercel's ~4.5 MB request limit
+ * is not a concern.  MongoDB stores only metadata (URL, public_id, category, etc.).
+ *
+ * Local-disk storage is intentionally removed: Cloudinary is the only image store.
  */
 
 const cloudinary = require('cloudinary').v2;
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+const crypto    = require('crypto');
 
-// Configure Cloudinary SDK
+// Configure Cloudinary SDK (used server-side for signature generation and deletion)
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
+  api_key:    process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
@@ -20,71 +21,43 @@ const isCloudinaryConfigured =
   process.env.CLOUDINARY_CLOUD_NAME &&
   process.env.CLOUDINARY_CLOUD_NAME !== 'your_cloudinary_cloud_name' &&
   process.env.CLOUDINARY_API_KEY &&
-  process.env.CLOUDINARY_API_KEY !== 'your_cloudinary_api_key';
-
-let storage;
-
-if (isCloudinaryConfigured) {
-  try {
-    const { CloudinaryStorage } = require('multer-storage-cloudinary');
-    storage = new CloudinaryStorage({
-      cloudinary: cloudinary,
-      params: {
-        folder: 'guntur-flowers-catalog',
-        allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
-        transformation: [{ quality: 'auto', fetch_format: 'auto' }]
-      }
-    });
-    console.log('☁️  Cloudinary storage initialized for uploads');
-  } catch (err) {
-    console.warn('⚠️  Could not initialize Cloudinary storage, falling back to local:', err.message);
-  }
-}
-
-// Local disk storage fallback if Cloudinary is not configured yet
-if (!storage) {
-  const uploadDir = path.join(__dirname, '..', 'public', 'uploads');
-  if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir, { recursive: true });
-  }
-
-  storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-      cb(null, uploadDir);
-    },
-    filename: (req, file, cb) => {
-      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-      const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
-      cb(null, `flower-${uniqueSuffix}${ext}`);
-    }
-  });
-  console.log('📁 Local disk storage initialized for uploads at /public/uploads');
-}
-
-// File filter: accept only image formats
-const fileFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png|webp|avif|gif/;
-  const ext = path.extname(file.originalname).toLowerCase();
-  const mime = file.mimetype.toLowerCase();
-
-  if (allowedTypes.test(ext) && (mime.startsWith('image/') || allowedTypes.test(mime))) {
-    cb(null, true);
-  } else {
-    cb(new Error('Only image files (JPG, PNG, WebP, AVIF) are allowed!'));
-  }
-};
-
-// Multer upload middleware: allow up to 30 photos at once
-const upload = multer({
-  storage: storage,
-  fileFilter: fileFilter,
-  limits: {
-    fileSize: 20 * 1024 * 1024 // 20 MB max file size per image
-  }
-});
+  process.env.CLOUDINARY_API_KEY !== 'your_cloudinary_api_key' &&
+  process.env.CLOUDINARY_API_SECRET &&
+  process.env.CLOUDINARY_API_SECRET !== 'your_cloudinary_api_secret';
 
 /**
- * Safely deletes a photo from Cloudinary (or local disk)
+ * Generate a signed upload payload for direct browser-to-Cloudinary uploads.
+ * The browser POSTs this signature (along with the file) straight to Cloudinary's
+ * upload endpoint — no file bytes ever pass through this server.
+ *
+ * Returns: { timestamp, signature, apiKey, cloudName, folder }
+ */
+function generateUploadSignature() {
+  if (!isCloudinaryConfigured) {
+    throw new Error('Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.');
+  }
+
+  const folder    = 'guntur-flowers-catalog';
+  const timestamp = Math.round(Date.now() / 1000);
+
+  // Build the string to sign exactly as Cloudinary specifies:
+  // alphabetically sorted key=value pairs joined with &, then api_secret appended
+  const toSign = `folder=${folder}&timestamp=${timestamp}${process.env.CLOUDINARY_API_SECRET}`;
+  const signature = crypto.createHash('sha256').update(toSign).digest('hex');
+
+  return {
+    timestamp,
+    signature,
+    apiKey:    process.env.CLOUDINARY_API_KEY,
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+    folder
+  };
+}
+
+/**
+ * Delete a photo from Cloudinary by its public_id.
+ * imageUrl is accepted as a fallback hint but is not used for local-disk deletion
+ * (local-disk storage has been removed).
  */
 async function deleteImage(publicId, imageUrl) {
   if (publicId && isCloudinaryConfigured) {
@@ -95,25 +68,13 @@ async function deleteImage(publicId, imageUrl) {
       console.warn('Error deleting image from Cloudinary:', err.message);
     }
   }
-
-  // If local file
-  if (imageUrl && imageUrl.startsWith('/uploads/')) {
-    try {
-      const localPath = path.join(__dirname, '..', 'public', imageUrl);
-      if (fs.existsSync(localPath)) {
-        fs.unlinkSync(localPath);
-      }
-    } catch (err) {
-      console.warn('Error deleting local image file:', err.message);
-    }
-  }
-
+  // No local-disk fallback — Cloudinary is the only image store.
   return true;
 }
 
 module.exports = {
   cloudinary,
-  upload,
   deleteImage,
+  generateUploadSignature,
   isCloudinaryConfigured
 };

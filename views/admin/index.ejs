@@ -62,105 +62,108 @@
     </div>
   <% } %>
 
-  <!-- FEATURE 1: MULTI-PHOTO UPLOAD FORM -->
+  <!-- FEATURE 1: DIRECT CLOUDINARY UPLOAD (browser → Cloudinary, no server bytes) -->
   <section style="background: #ffffff; border-radius: 20px; border: 1px solid var(--border-subtle); padding: 2rem; margin-bottom: 3rem; box-shadow: var(--shadow-sm);">
     <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
       <span style="font-size: 1.4rem;">📤</span>
       <h2 style="font-size: 1.35rem; color: var(--primary);">1. Upload Photos (Multiple at Once)</h2>
     </div>
     <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-      Select multiple files from your computer or phone gallery. Images will be automatically compressed and optimized.
+      Select multiple files from your computer or phone gallery. Photos upload directly to Cloudinary — no server size limit applies.
     </p>
 
-    <form action="/admin/upload" method="POST" enctype="multipart/form-data" id="admin-upload-form">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-        <!-- Category Selection (Required) -->
-        <div>
-          <label for="upload-category" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
-            Target Category *
-          </label>
-          <select 
-            id="upload-category" 
-            name="category" 
-            required 
-            style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem; background: #fff;"
-          >
-            <option value="" disabled selected>-- Choose Category --</option>
-            <% categories.forEach(function(c) { %>
-              <option value="<%= c.slug %>"><%= c.icon %> <%= c.name %></option>
-            <% }); %>
-          </select>
-        </div>
+    <% if (!isCloudinaryConfigured) { %>
+      <div style="padding: 1rem 1.25rem; border-radius: 10px; background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; font-size: 0.88rem;">
+        ⚠️ <strong>Cloudinary is not configured.</strong> Set <code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code> and <code>CLOUDINARY_API_SECRET</code> in your environment variables to enable photo uploads.
+      </div>
+    <% } else { %>
 
-        <!-- Optional Title -->
-        <div>
-          <label for="upload-title" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
-            Photo Title / Description (Optional)
-          </label>
-          <input 
-            type="text" 
-            id="upload-title" 
-            name="title" 
-            placeholder="e.g. Royal Red Rose Pellikoduku Mala" 
-            style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem;"
-          />
-        </div>
-
-        <!-- Optional Tags -->
-        <div>
-          <label for="upload-tags" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
-            Search Tags (Comma separated)
-          </label>
-          <input 
-            type="text" 
-            id="upload-tags" 
-            name="tags" 
-            placeholder="e.g. rose, reception, grand, pink" 
-            style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem;"
-          />
-        </div>
+    <!-- Upload form fields (category, title, tags) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;" id="upload-fields">
+      <!-- Category Selection (Required) -->
+      <div>
+        <label for="upload-category" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
+          Target Category *
+        </label>
+        <select
+          id="upload-category"
+          required
+          style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem; background: #fff;"
+        >
+          <option value="" disabled selected>-- Choose Category --</option>
+          <% categories.forEach(function(c) { %>
+            <option value="<%= c.slug %>"><%= c.icon %> <%= c.name %></option>
+          <% }); %>
+        </select>
       </div>
 
-      <!-- Drag & Drop Multi-file Area -->
-      <div 
-        id="upload-dropzone" 
-        style="border: 2px dashed rgba(15, 43, 72, 0.35); border-radius: 14px; padding: 2.2rem 1rem; text-align: center; background: #f8fafc; cursor: pointer; margin-bottom: 1.25rem; transition: all 0.2s ease;"
-        onclick="document.getElementById('photos-input').click()"
-      >
-        <div style="font-size: 2.4rem; margin-bottom: 0.4rem;">📷</div>
-        <p style="font-size: 0.98rem; font-weight: 600; color: var(--primary); margin-bottom: 0.25rem;">
-          Drag &amp; Drop photos here, or <span style="color: var(--navy-accent); text-decoration: underline;">click to browse</span>
-        </p>
-        <p style="font-size: 0.82rem; color: var(--text-muted);">
-          Select up to 30 photos at once. Supported formats: JPG, PNG, WebP, AVIF.
-        </p>
-
-        <input 
-          type="file" 
-          id="photos-input" 
-          name="photos" 
-          multiple 
-          accept="image/*" 
-          required 
-          style="display: none;" 
+      <!-- Optional Title -->
+      <div>
+        <label for="upload-title" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
+          Photo Title / Description (Optional)
+        </label>
+        <input
+          type="text"
+          id="upload-title"
+          placeholder="e.g. Royal Red Rose Pellikoduku Mala"
+          style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem;"
         />
       </div>
 
-      <!-- Preview of Selected Files Before Upload -->
-      <div style="margin-bottom: 1.5rem;">
-        <div id="selected-photos-count" style="font-size: 0.86rem; font-weight: 600; color: var(--navy-accent); margin-bottom: 0.6rem;"></div>
-        <div id="upload-preview-container" class="admin-preview-grid"></div>
+      <!-- Optional Tags -->
+      <div>
+        <label for="upload-tags" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
+          Search Tags (Comma separated)
+        </label>
+        <input
+          type="text"
+          id="upload-tags"
+          placeholder="e.g. rose, reception, grand, pink"
+          style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem;"
+        />
       </div>
+    </div>
 
-      <!-- Submit Button -->
-      <button type="submit" class="btn btn-primary" id="admin-upload-btn" style="padding: 0.85rem 2.2rem; font-size: 1rem;">
-        <span>Upload Selected Photos</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="17 8 12 3 7 8"></polyline>
-          <line x1="12" y1="3" x2="12" y2="15"></line>
-        </svg>
-      </button>
-    </form>
+    <!-- Drag & Drop / Click to Browse area -->
+    <div
+      id="upload-dropzone"
+      style="border: 2px dashed rgba(15, 43, 72, 0.35); border-radius: 14px; padding: 2.2rem 1rem; text-align: center; background: #f8fafc; cursor: pointer; margin-bottom: 1.25rem; transition: all 0.2s ease;"
+      onclick="document.getElementById('photos-input').click()"
+    >
+      <div style="font-size: 2.4rem; margin-bottom: 0.4rem;">📷</div>
+      <p style="font-size: 0.98rem; font-weight: 600; color: var(--primary); margin-bottom: 0.25rem;">
+        Drag &amp; Drop photos here, or <span style="color: var(--navy-accent); text-decoration: underline;">click to browse</span>
+      </p>
+      <p style="font-size: 0.82rem; color: var(--text-muted);">
+        Select up to 30 photos at once. Supported formats: JPG, PNG, WebP, AVIF.
+      </p>
+      <input
+        type="file"
+        id="photos-input"
+        multiple
+        accept="image/*"
+        style="display: none;"
+      />
+    </div>
+
+    <!-- Preview + progress area -->
+    <div style="margin-bottom: 1.5rem;">
+      <div id="selected-photos-count" style="font-size: 0.86rem; font-weight: 600; color: var(--navy-accent); margin-bottom: 0.6rem;"></div>
+      <!-- Per-file progress bars injected here by JS -->
+      <div id="upload-progress-list" style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem;"></div>
+      <div id="upload-preview-container" class="admin-preview-grid"></div>
+    </div>
+
+    <!-- Upload Button -->
+    <button type="button" class="btn btn-primary" id="admin-upload-btn" style="padding: 0.85rem 2.2rem; font-size: 1rem;">
+      <span>Upload Selected Photos</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+    </button>
+
+    <% } %>
   </section>
 
   <!-- FEATURE 2: DELETE PHOTOS & MANAGEMENT -->
@@ -320,6 +323,42 @@
     background: #edf3f9 !important;
     border-color: var(--navy-accent) !important;
   }
+
+  /* ── Per-file upload progress bars ── */
+  .upload-progress-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-main);
+  }
+  .upload-progress-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .upload-progress-bar {
+    height: 100%;
+    background: #0f2b48;
+    border-radius: 4px;
+    transition: width 0.2s;
+    width: 0%;
+  }
+  .upload-progress-label {
+    min-width: 90px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .upload-progress-status {
+    min-width: 60px;
+    text-align: right;
+    font-weight: 600;
+  }
+  .upload-status-done  { color: #15803d; }
+  .upload-status-error { color: #991b1b; }
 
   /* ── Manage & Delete Photos – uniform grid ── */
   .admin-photo-grid {
