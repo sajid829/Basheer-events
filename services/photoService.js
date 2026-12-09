@@ -3,12 +3,10 @@
  * Unified service layer for querying and managing photos.
  *
  * On Vercel (process.env.VERCEL is set): MongoDB is the only data source.
- *   If the DB is not connected, functions throw so the caller can render an error page.
+ *   If the DB is not connected, functions throw so the caller renders an error page.
  *
- * In local development: falls back to a persistent local JSON file when MongoDB
- *   is not configured, so the site stays usable during development.
- *
- * Local-disk image storage has been removed.  Cloudinary is the only image store.
+ * In local development: uses localPhotos.json only if present (never seeds demo photos).
+ * Cloudinary is the only image store.
  */
 
 const fs   = require('fs');
@@ -16,12 +14,11 @@ const path = require('path');
 const Photo = require('../models/Photo');
 const { getIsConnected } = require('../config/db');
 const { deleteImage }    = require('../config/cloudinary');
-const fallbackPhotos     = require('../data/fallbackPhotos');
 
 const localDataPath = path.join(__dirname, '..', 'data', 'localPhotos.json');
 const IS_VERCEL = !!process.env.VERCEL;
 
-// ─── Local-JSON helpers (dev only) ───────────────────────────────────────────
+// ─── Local-JSON helpers (dev only, never auto-seeds demo photos) ──────────────
 
 function getLocalPhotos() {
   if (IS_VERCEL) throw new Error('Database not connected.');
@@ -29,26 +26,15 @@ function getLocalPhotos() {
   if (fs.existsSync(localDataPath)) {
     try {
       const content = fs.readFileSync(localDataPath, 'utf8');
-      return JSON.parse(content);
+      const parsed = JSON.parse(content);
+      return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
-      console.warn('Error reading localPhotos.json, resetting to fallback dataset.');
+      console.warn('Error reading localPhotos.json:', e.message);
+      return [];
     }
   }
 
-  const initial = fallbackPhotos.map((p, idx) => ({
-    _id:               'local_' + (idx + 1),
-    id:                'local_' + (idx + 1),
-    title:             p.title,
-    category:          p.category,
-    imageUrl:          p.imageUrl,
-    cloudinaryPublicId: null,
-    description:       p.description,
-    tags:              p.tags || [],
-    createdAt:         p.createdAt || new Date()
-  }));
-
-  saveLocalPhotos(initial);
-  return initial;
+  return [];
 }
 
 function saveLocalPhotos(photos) {
@@ -87,6 +73,44 @@ async function getCategoryCounts() {
   return result;
 }
 
+// ─── getCategoryCoverImages ───────────────────────────────────────────────────
+/**
+ * Returns the newest photo URL (by createdAt descending) for each category.
+ */
+async function getCategoryCoverImages() {
+  if (getIsConnected()) {
+    try {
+      const latestByCat = await Photo.aggregate([
+        { $sort: { createdAt: -1, _id: -1 } },
+        { $group: { _id: '$category', imageUrl: { $first: '$imageUrl' } } }
+      ]);
+      const covers = {};
+      latestByCat.forEach(item => {
+        if (item._id && item.imageUrl) {
+          covers[item._id] = item.imageUrl;
+        }
+      });
+      return covers;
+    } catch (err) {
+      if (IS_VERCEL) throw err;
+      console.warn('Error getting category covers from MongoDB:', err.message);
+    }
+  }
+
+  if (IS_VERCEL) throw new Error('Database not connected.');
+
+  const photos = [...getLocalPhotos()].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  );
+  const covers = {};
+  photos.forEach(p => {
+    if (p.category && p.imageUrl && !covers[p.category]) {
+      covers[p.category] = p.imageUrl;
+    }
+  });
+  return covers;
+}
+
 // ─── getPhotosByCategory ──────────────────────────────────────────────────────
 
 async function getPhotosByCategory(category, options = {}) {
@@ -107,8 +131,8 @@ async function getPhotosByCategory(category, options = {}) {
         ];
       }
 
-      let sortOption = { createdAt: -1 };
-      if (sort === 'oldest') sortOption = { createdAt: 1 };
+      let sortOption = { createdAt: -1, _id: -1 };
+      if (sort === 'oldest') sortOption = { createdAt: 1, _id: 1 };
       if (sort === 'title')  sortOption = { title: 1 };
 
       const totalPhotos = await Photo.countDocuments(query);
@@ -177,7 +201,7 @@ async function getAllPhotos(options = {}) {
 
       const totalPhotos = await Photo.countDocuments(query);
       const totalPages  = Math.ceil(totalPhotos / limit);
-      const photos      = await Photo.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean();
+      const photos      = await Photo.find(query).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).lean();
 
       return {
         photos: photos.map(p => ({ ...p, id: p._id.toString() })),
@@ -236,15 +260,15 @@ async function addPhotos(photosData) {
   const created = photosData.map(p => {
     const id = 'local_' + Date.now() + '_' + Math.round(Math.random() * 1000);
     return {
-      _id:               id,
+      _id:                id,
       id,
-      title:             p.title             || 'Floral Masterpiece',
-      category:          p.category,
-      imageUrl:          p.imageUrl,
+      title:              p.title              || 'Floral Masterpiece',
+      category:           p.category,
+      imageUrl:           p.imageUrl,
       cloudinaryPublicId: p.cloudinaryPublicId || null,
-      description:       p.description        || '',
-      tags:              p.tags               || [],
-      createdAt:         p.createdAt          || new Date()
+      description:        p.description        || '',
+      tags:               p.tags               || [],
+      createdAt:          p.createdAt          || new Date()
     };
   });
 
@@ -260,8 +284,8 @@ async function deletePhoto(photoId) {
     try {
       const photoToDelete = await Photo.findById(photoId);
       if (photoToDelete) {
-        await Photo.findByIdAndDelete(photoId);
         await deleteImage(photoToDelete.cloudinaryPublicId, photoToDelete.imageUrl);
+        await Photo.findByIdAndDelete(photoId);
         return true;
       }
     } catch (err) {
@@ -277,37 +301,20 @@ async function deletePhoto(photoId) {
   const index  = photos.findIndex(p => p.id === photoId || p._id === photoId);
   if (index !== -1) {
     const [photoToDelete] = photos.splice(index, 1);
-    saveLocalPhotos(photos);
     await deleteImage(photoToDelete.cloudinaryPublicId, photoToDelete.imageUrl);
+    saveLocalPhotos(photos);
     return true;
   }
 
   return false;
 }
 
-// ─── seedDatabaseIfEmpty ──────────────────────────────────────────────────────
-
-async function seedDatabaseIfEmpty() {
-  if (getIsConnected()) {
-    try {
-      const count = await Photo.countDocuments();
-      if (count === 0) {
-        console.log('🌱 Seeding MongoDB Atlas with initial floral photo collection...');
-        await Photo.insertMany(fallbackPhotos);
-        console.log(`✅ Successfully seeded ${fallbackPhotos.length} photos into MongoDB Atlas!`);
-      }
-    } catch (err) {
-      console.warn('Error checking/seeding MongoDB Atlas:', err.message);
-    }
-  }
-}
-
 module.exports = {
   getCategoryCounts,
+  getCategoryCoverImages,
   getPhotosByCategory,
   getAllPhotos,
   addPhotos,
   deletePhoto,
-  seedDatabaseIfEmpty,
   getLocalPhotos
 };

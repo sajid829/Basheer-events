@@ -62,10 +62,14 @@ function generateUploadSignature() {
 async function deleteImage(publicId, imageUrl) {
   if (publicId && isCloudinaryConfigured) {
     try {
-      await cloudinary.uploader.destroy(publicId);
+      const result = await cloudinary.uploader.destroy(publicId);
+      if (result && result.result !== 'ok' && result.result !== 'not found') {
+        console.warn(`Cloudinary destroy returned "${result.result}" for ${publicId}`);
+      }
       return true;
     } catch (err) {
       console.warn('Error deleting image from Cloudinary:', err.message);
+      throw err;
     }
   }
   // No local-disk fallback — Cloudinary is the only image store.

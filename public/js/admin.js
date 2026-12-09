@@ -7,11 +7,9 @@
  *   3. For each successful Cloudinary upload, POST metadata to /admin/save-photo
  *
  * Also handles:
- *   - Drag-and-drop file selection
+ *   - Drag-and-drop file selection & previews
  *   - Per-file progress display ("Uploading 2 / 5")
- *   - Thumbnail preview before upload
- *   - Single-photo delete confirmation
- *   - Bulk photo selection and bulk delete
+ *   - Bulk photo selection (checkbox + card tap + Select All) and bulk delete
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -25,13 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectedCountEl  = document.getElementById('selected-photos-count');
   const progressList     = document.getElementById('upload-progress-list');
 
-  // If upload UI is not on the page (e.g. Cloudinary not configured), skip wiring
   if (fileInput && previewContainer) {
-
-    // File selection via input
     fileInput.addEventListener('change', (e) => renderPreviews(e.target.files));
 
-    // Drag and drop
     if (uploadDropzone) {
       ['dragenter', 'dragover'].forEach(evt => {
         uploadDropzone.addEventListener(evt, (e) => {
@@ -54,13 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Upload button
     if (uploadBtn) {
       uploadBtn.addEventListener('click', handleDirectUpload);
     }
   }
 
-  /** Render thumbnail previews for selected files */
   function renderPreviews(files) {
     previewContainer.innerHTML = '';
     if (progressList) progressList.innerHTML = '';
@@ -97,13 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
     previewContainer.appendChild(fragment);
   }
 
-  /**
-   * Direct-to-Cloudinary upload flow:
-   * 1. Validate inputs
-   * 2. Fetch signed upload params from server
-   * 3. Upload each file to Cloudinary with XMLHttpRequest (for progress events)
-   * 4. Save each photo's metadata to the server via /admin/save-photo
-   */
   async function handleDirectUpload() {
     const categoryEl = document.getElementById('upload-category');
     const titleEl    = document.getElementById('upload-title');
@@ -127,14 +112,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const totalFiles = files.length;
 
-    // Disable button during upload
     uploadBtn.disabled = true;
     uploadBtn.innerHTML = `<span class="spinner"></span> Preparing upload…`;
 
-    // Clear previous progress
     if (progressList) progressList.innerHTML = '';
 
-    // 1. Fetch upload signature from the server
     let sigData;
     try {
       const sigRes = await fetch('/admin/upload-signature', {
@@ -151,17 +133,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const { timestamp, signature, apiKey, cloudName, folder } = sigData;
     const cloudinaryUrl = `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`;
 
-    let uploadedCount = 0;
-    let savedCount    = 0;
-    const errors      = [];
+    let savedCount = 0;
+    const errors = [];
 
-    // 2. Upload each file individually with progress tracking
     for (let i = 0; i < totalFiles; i++) {
       const file = files[i];
-
       uploadBtn.innerHTML = `<span class="spinner"></span> Uploading ${i + 1} / ${totalFiles}…`;
 
-      // Create a progress row
       const progressRow = createProgressRow(file.name, i);
       if (progressList) progressList.appendChild(progressRow);
 
@@ -171,15 +149,13 @@ document.addEventListener('DOMContentLoaded', () => {
           (pct) => updateProgressBar(progressRow, pct)
         );
 
-        uploadedCount++;
         markProgressDone(progressRow, '✓ Uploaded');
 
-        // 3. Save metadata to our server
         const saveRes = await fetch('/admin/save-photo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            imageUrl:          cloudResult.secure_url,
+            imageUrl:           cloudResult.secure_url,
             cloudinaryPublicId: cloudResult.public_id,
             category,
             title: totalFiles > 1 && title ? `${title} (${i + 1})` : title || 'Floral Design',
@@ -192,14 +168,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         savedCount++;
         markProgressDone(progressRow, '✓ Saved');
-
       } catch (err) {
         errors.push(`${file.name}: ${err.message}`);
         markProgressError(progressRow, '✗ Failed');
       }
     }
 
-    // Done — show result
     if (errors.length === 0) {
       window.location.href = `/admin?category=${encodeURIComponent(category)}&uploaded=${savedCount}`;
     } else {
@@ -210,10 +184,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /**
-   * Upload a single file to Cloudinary using XMLHttpRequest for progress events.
-   * Returns the parsed Cloudinary JSON response.
-   */
   function uploadToCloudinary(file, url, { timestamp, signature, apiKey, folder }, onProgress) {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
@@ -246,17 +216,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ─── Progress row helpers ───────────────────────────────────────────────────
-
   function createProgressRow(fileName, index) {
     const row = document.createElement('div');
     row.className = 'upload-progress-item';
-    row.innerHTML = `
-      <span class="upload-progress-label" title="${fileName}">${fileName}</span>
-      <div class="upload-progress-bar-wrap">
-        <div class="upload-progress-bar" id="pbar-${index}"></div>
-      </div>
-      <span class="upload-progress-status" id="pstatus-${index}">0%</span>`;
+    const label = document.createElement('span');
+    label.className = 'upload-progress-label';
+    label.title = fileName;
+    label.textContent = fileName;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'upload-progress-bar-wrap';
+    const bar = document.createElement('div');
+    bar.className = 'upload-progress-bar';
+    bar.id = `pbar-${index}`;
+    wrap.appendChild(bar);
+
+    const status = document.createElement('span');
+    status.className = 'upload-progress-status';
+    status.id = `pstatus-${index}`;
+    status.textContent = '0%';
+
+    row.appendChild(label);
+    row.appendChild(wrap);
+    row.appendChild(status);
     return row;
   }
 
@@ -290,19 +272,6 @@ document.addEventListener('DOMContentLoaded', () => {
       </svg>`;
   }
 
-  // ─── Single-Delete Confirmation ─────────────────────────────────────────────
-
-  document.addEventListener('click', (e) => {
-    const deleteBtn = e.target.closest('.delete-photo-btn');
-    if (!deleteBtn) return;
-
-    const photoTitle = deleteBtn.dataset.photoTitle || 'this floral photo';
-    const confirmed = window.confirm(
-      `Are you sure you want to permanently delete "${photoTitle}"?\nThis will remove it from the catalog and cloud storage.`
-    );
-    if (!confirmed) e.preventDefault();
-  });
-
   // ─── Bulk Selection & Bulk Delete ───────────────────────────────────────────
 
   const selectAllCb   = document.getElementById('select-all-photos');
@@ -321,21 +290,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const total   = allCardCheckboxes().length;
 
     if (countBadge) {
-      countBadge.textContent = count === 0
-        ? '0 photos selected'
-        : `${count} photo${count === 1 ? '' : 's'} selected`;
+      countBadge.textContent = `${count} selected`;
     }
 
-    bulkDeleteBtn.disabled      = count === 0;
-    bulkDeleteBtn.style.opacity = count === 0 ? '0.5' : '1';
-    bulkDeleteBtn.style.cursor  = count === 0 ? 'not-allowed' : 'pointer';
+    bulkDeleteBtn.disabled = count === 0;
+    resetBulkBtnLabel(count);
 
     if (count === 0) {
-      selectAllCb.checked = false; selectAllCb.indeterminate = false;
+      selectAllCb.checked = false;
+      selectAllCb.indeterminate = false;
     } else if (count === total) {
-      selectAllCb.checked = true;  selectAllCb.indeterminate = false;
+      selectAllCb.checked = true;
+      selectAllCb.indeterminate = false;
     } else {
-      selectAllCb.checked = false; selectAllCb.indeterminate = true;
+      selectAllCb.checked = false;
+      selectAllCb.indeterminate = true;
     }
   }
 
@@ -344,33 +313,49 @@ document.addEventListener('DOMContentLoaded', () => {
     if (card) card.classList.toggle('is-selected', cb.checked);
   }
 
+  // Select All toggle
   selectAllCb.addEventListener('change', () => {
-    allCardCheckboxes().forEach(cb => { cb.checked = selectAllCb.checked; syncCardHighlight(cb); });
+    allCardCheckboxes().forEach(cb => {
+      cb.checked = selectAllCb.checked;
+      syncCardHighlight(cb);
+    });
     syncBulkUI();
   });
 
+  // Checkbox change
   photoGrid.addEventListener('change', (e) => {
     if (!e.target.matches('.photo-select-cb')) return;
     syncCardHighlight(e.target);
     syncBulkUI();
   });
 
+  // Tap anywhere on card to toggle selection (mobile-friendly)
+  photoGrid.addEventListener('click', (e) => {
+    if (e.target.closest('.photo-checkbox-label')) return;
+    const card = e.target.closest('.admin-photo-card');
+    if (!card) return;
+    const cb = card.querySelector('.photo-select-cb');
+    if (!cb) return;
+    cb.checked = !cb.checked;
+    syncCardHighlight(cb);
+    syncBulkUI();
+  });
+
+  // Bulk Delete click
   bulkDeleteBtn.addEventListener('click', async () => {
     const checkedBoxes = allCardCheckboxes().filter(cb => cb.checked);
-    if (checkedBoxes.length === 0) return;
+    const deleteCount = checkedBoxes.length;
+    if (deleteCount === 0) return;
 
     const category = bulkDeleteBtn.dataset.category || '';
-    const titles   = checkedBoxes.map(cb => cb.dataset.photoTitle || 'Untitled');
-    const preview  = titles.slice(0, 5).map(t => `• ${t}`).join('\n');
-    const more     = titles.length > 5 ? `\n…and ${titles.length - 5} more` : '';
 
-    if (!window.confirm(
-      `Permanently delete ${checkedBoxes.length} photo${checkedBoxes.length === 1 ? '' : 's'}?\n\n${preview}${more}\n\nThis cannot be undone.`
-    )) return;
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete ${deleteCount} selected photo${deleteCount === 1 ? '' : 's'}?\n\nThis will delete them from Cloudinary and MongoDB. This cannot be undone.`
+    );
+    if (!confirmed) return;
 
-    bulkDeleteBtn.disabled      = true;
-    bulkDeleteBtn.innerHTML     = '<span class="spinner"></span> Deleting…';
-    bulkDeleteBtn.style.opacity = '0.65';
+    bulkDeleteBtn.disabled = true;
+    bulkDeleteBtn.innerHTML = `<span class="spinner"></span> Deleting ${deleteCount}…`;
 
     const ids = checkedBoxes.map(cb => cb.dataset.photoId);
 
@@ -386,17 +371,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (response.ok && data.success) {
         checkedBoxes.forEach(cb => cb.closest('.admin-photo-card')?.remove());
 
-        selectAllCb.checked = false; selectAllCb.indeterminate = false;
-        if (countBadge) countBadge.textContent = '0 photos selected';
-        bulkDeleteBtn.disabled      = true;
-        bulkDeleteBtn.style.opacity = '0.5';
-        resetBulkBtn();
+        selectAllCb.checked = false;
+        selectAllCb.indeterminate = false;
+        if (countBadge) countBadge.textContent = '0 selected';
+        bulkDeleteBtn.disabled = true;
+        resetBulkBtnLabel(0);
 
-        showInlineNotice(`✅ ${data.deletedCount} photo${data.deletedCount === 1 ? '' : 's'} deleted successfully.`, 'success');
+        showInlineNotice(
+          `✅ Successfully deleted ${data.deletedCount} photo${data.deletedCount === 1 ? '' : 's'} from Cloudinary and MongoDB.`,
+          'success'
+        );
 
         if (allCardCheckboxes().length === 0) {
           photoGrid.insertAdjacentHTML('afterend', `
-            <div style="text-align:center;padding:3.5rem 1rem;color:var(--text-muted);background:#f8fafc;border-radius:12px;border:1px dashed var(--border-subtle);">
+            <div style="text-align:center;padding:3rem 1rem;color:var(--text-muted);background:#f8fafc;border-radius:12px;border:1px dashed var(--border-subtle);font-size:1rem;">
               <p>No photos in this category yet. Use the upload box above to add photos!</p>
             </div>`);
           photoGrid.remove();
@@ -407,24 +395,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1200);
       } else {
         showInlineNotice(`⚠️ ${data.message || 'Deletion failed. Please try again.'}`, 'error');
-        resetBulkBtn();
+        syncBulkUI();
       }
     } catch (err) {
       showInlineNotice('⚠️ Network error. Please check your connection and try again.', 'error');
-      resetBulkBtn();
+      syncBulkUI();
     }
   });
 
-  function resetBulkBtn() {
-    const count = allCardCheckboxes().filter(cb => cb.checked).length;
-    bulkDeleteBtn.disabled      = count === 0;
-    bulkDeleteBtn.style.opacity = count === 0 ? '0.5' : '1';
-    bulkDeleteBtn.innerHTML     = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  function resetBulkBtnLabel(count) {
+    const label = count > 0 ? `Delete Selected (${count})` : 'Delete Selected';
+    bulkDeleteBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polyline points="3 6 5 6 21 6"></polyline>
         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
       </svg>
-      Delete Selected`;
+      <span>${label}</span>`;
   }
 
   function showInlineNotice(message, type) {
@@ -435,8 +421,8 @@ document.addEventListener('DOMContentLoaded', () => {
     notice.id = 'bulk-notice';
     const ok = type === 'success';
     notice.style.cssText = `
-      padding:0.85rem 1.1rem; border-radius:10px; margin-bottom:1rem;
-      display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; font-weight:500;
+      padding:0.9rem 1.1rem; border-radius:10px; margin-bottom:1rem;
+      display:flex; align-items:center; gap:0.6rem; font-size:0.95rem; font-weight:500;
       ${ok
         ? 'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;'
         : 'background:#fef2f2;border:1px solid #fecaca;color:#991b1b;'}`;

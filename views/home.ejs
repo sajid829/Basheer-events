@@ -4,7 +4,7 @@
 <main>
 
   <!-- ========================================================
-       HERO SECTION — Full Luxury Split Layout
+       HERO SECTION — Mobile-First Luxury Split Layout
   ======================================================== -->
   <section class="site-hero">
     <!-- Left: Text Content -->
@@ -26,7 +26,7 @@
           Explore Collections
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a href="/contact" class="btn btn-secondary btn-lg" style="color:#fdf6e3; border-color:rgba(253,246,227,0.5);">
+        <a href="/contact" class="btn btn-secondary btn-lg hero-plan-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Plan Your Event
         </a>
@@ -56,10 +56,10 @@
       </div>
     </div>
 
-    <!-- Right: Hero Image -->
+    <!-- Right: Hero Image (newest uploaded photo or neutral placeholder) -->
     <div class="hero-image-panel">
       <img
-        src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=85"
+        src="<%= heroImage %>"
         alt="Handcrafted Wedding Garlands by Guntur Flowers and Events"
         loading="eager"
         width="900"
@@ -71,8 +71,9 @@
   <!-- ========================================================
        TRUST PILLARS
   ======================================================== -->
-  <div class="trust-pillars">
-    <div class="trust-pillar">
+  <div class="trust-pillars-wrap">
+    <div class="container trust-pillars">
+      <div class="trust-pillar">
       <div class="trust-pillar-icon">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -115,6 +116,7 @@
       <p class="trust-pillar-title">Trusted by 1000+ families</p>
       <p class="trust-pillar-desc">For weddings &amp; celebrations</p>
     </div>
+    </div>
   </div>
 
   <!-- ========================================================
@@ -135,7 +137,7 @@
       </div>
 
       <div class="categories-grid">
-        <% categories.forEach(function(cat, index) { %>
+        <% categories.forEach(function(cat) { %>
           <a href="/category/<%= cat.slug %>" class="category-card stagger-card">
             <!-- Image -->
             <div class="category-image-wrap">
@@ -144,13 +146,13 @@
                 alt="<%= cat.name %>"
                 class="category-image"
                 loading="lazy"
-                width="600"
-                height="450"
+                width="500"
+                height="500"
               />
               <span class="category-overlay-badge"><%= cat.badge %></span>
               <span class="category-photo-count">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <span><%= cat.photoCount || 10 %>+ Photos</span>
+                <span><%= cat.photoCount === 1 ? '1 Photo' : (cat.photoCount || 0) + ' Photos' %></span>
               </span>
             </div>
 
@@ -180,7 +182,7 @@
     <div class="container" style="text-align:center;">
       <div class="section-label" style="justify-content:center; color:rgba(201,168,76,0.7);">Book a Consultation</div>
       <h2 class="section-title" style="color:#fdf6e3; margin-bottom:0.75rem;">Ready to Plan Your Dream Event?</h2>
-      <p style="color:rgba(253,246,227,0.65); font-size:0.95rem; max-width:500px; margin:0 auto 2rem; line-height:1.65;">
+      <p style="color:rgba(253,246,227,0.75); font-size:1rem; max-width:500px; margin:0 auto 2rem; line-height:1.65;">
         Message us on WhatsApp with your event date, type, and budget — we'll design something truly beautiful for you.
       </p>
       <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; align-items:center;">
@@ -206,14 +208,3 @@
 </main>
 
 <%- include('partials/footer') %>
-
-<script>
-// Mobile nav toggle
-const navToggle = document.getElementById('mobile-nav-toggle');
-const mobileMenu = document.getElementById('mobile-nav-menu');
-if (navToggle && mobileMenu) {
-  navToggle.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
-  });
-}
-</script>

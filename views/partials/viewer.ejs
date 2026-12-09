@@ -1,84 +1,40 @@
-<!-- Fullscreen Photo Viewer (Lightbox Modal) -->
+<!-- Fullscreen Photo Viewer (Plain Gallery Mode) -->
 <div class="fullscreen-viewer" id="fullscreen-viewer" role="dialog" aria-modal="true" aria-label="Photo Viewer">
-  <!-- Dynamic Blurred Backdrop of Currently Viewed Photo -->
-  <div class="viewer-blurred-bg" id="viewer-blurred-bg"></div>
-  <div class="viewer-vignette"></div>
+  <!-- Small Close Button -->
+  <button
+    type="button"
+    class="viewer-close-btn"
+    id="viewer-close-btn"
+    title="Close (Esc)"
+    aria-label="Close photo viewer"
+  >&times;</button>
 
-  <!-- Slideshow Progress Bar -->
-  <div class="slideshow-progress-bar" id="viewer-progress-bar"></div>
-
-  <!-- Top Controls Bar -->
-  <div class="viewer-top-bar">
-    <div class="viewer-counter-badge" id="viewer-counter">1 / 1</div>
-
-    <div class="viewer-controls-group">
-      <!-- Transition Effect Switcher -->
-      <label for="viewer-effect-switcher" class="sr-only" style="display:none;">Transition Effect</label>
-      <select class="viewer-effect-switcher" id="viewer-effect-switcher" title="Select Photo Transition Effect">
-        <option value="random">✨ Effect: Random</option>
-        <option value="slide">➡️ Effect: Slide</option>
-        <option value="fade">🌫️ Effect: Fade</option>
-        <option value="zoom">🔍 Effect: Zoom</option>
-      </select>
-
-      <!-- Auto-Play Slideshow Button -->
-      <button type="button" class="viewer-btn" id="viewer-slideshow-btn" title="Auto Play Slideshow" aria-label="Play slideshow">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
-        </svg>
-      </button>
-
-      <!-- Close Viewer Button -->
-      <button type="button" class="viewer-btn viewer-close-btn" id="viewer-close-btn" title="Close Viewer (Esc)" aria-label="Close photo viewer">
-        &times;
-      </button>
+  <!-- Full-Viewport Image Stage -->
+  <div class="viewer-stage" id="viewer-stage">
+    <div class="viewer-img-container" id="viewer-img-container">
+      <img
+        src=""
+        alt=""
+        class="viewer-main-image"
+        id="viewer-main-image"
+        draggable="false"
+      />
     </div>
   </div>
 
-  <!-- Center Stage & Responsive Image Viewport -->
-  <div class="viewer-stage">
-    <div class="viewer-viewport">
-      <div class="viewer-img-container" id="viewer-img-container" title="Double tap or scroll to zoom, drag to pan">
-        <img 
-          src="" 
-          alt="Full View Floral Work" 
-          class="viewer-main-image" 
-          id="viewer-main-image"
-          draggable="false"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Side Navigation Arrows -->
-  <button type="button" class="viewer-nav-btn viewer-prev-btn" id="viewer-prev-btn" aria-label="Previous photo" title="Previous (Left Arrow)">
-    &#10094;
-  </button>
-  <button type="button" class="viewer-nav-btn viewer-next-btn" id="viewer-next-btn" aria-label="Next photo" title="Next (Right Arrow)">
-    &#10095;
-  </button>
-
-  <!-- Bottom Details & Direct WhatsApp Inquiry -->
-  <div class="viewer-bottom-bar">
-    <div class="viewer-info">
-      <h3 class="viewer-title" id="viewer-title">Floral Work Title</h3>
-      <p class="viewer-desc" id="viewer-desc">Guntur Flowers and Events Handcrafted Design</p>
-    </div>
-
-    <div>
-      <a 
-        href="#" 
-        class="viewer-whatsapp-inquiry" 
-        id="viewer-wa-btn" 
-        data-phone="<%= shop.whatsapp.replace(/[^0-9]/g, '') %>" 
-        target="_blank" 
-        rel="noopener"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.983.536 1.761.78 2.791.78h.005c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.768c0 5.523-4.477 10-10 10-1.748 0-3.385-.45-4.819-1.238l-4.181 1.096 1.115-4.081c-.886-1.503-1.385-3.255-1.385-5.127 0-5.523 4.477-10 10-10s10 4.477 10 10z"/>
-        </svg>
-        <span>Ask About This Design</span>
-      </a>
-    </div>
-  </div>
+  <!-- Laptop Navigation Arrows (hidden on phones) -->
+  <button
+    type="button"
+    class="viewer-nav-btn viewer-prev-btn"
+    id="viewer-prev-btn"
+    aria-label="Previous photo"
+    title="Previous (Left Arrow)"
+  >&#10094;</button>
+  <button
+    type="button"
+    class="viewer-nav-btn viewer-next-btn"
+    id="viewer-next-btn"
+    aria-label="Next photo"
+    title="Next (Right Arrow)"
+  >&#10095;</button>
 </div>

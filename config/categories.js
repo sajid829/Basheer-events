@@ -1,7 +1,8 @@
 /**
  * Categories Configuration
  * Defines the 6 core categories for Guntur Flowers and Events.
- * Each category includes an identifier, display name, URL slug, description, badge, and default preview image.
+ * Cover images are resolved dynamically from the newest uploaded photo in each category,
+ * falling back to /images/placeholder.svg when a category has no photos yet.
  */
 
 const categories = [
@@ -14,7 +15,7 @@ const categories = [
     badge: 'Fresh Daily',
     icon: '🌸',
     accentColor: '#1e3a8a',
-    coverImage: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80'
+    coverImage: '/images/placeholder.svg'
   },
   {
     id: 'hair-decoration',
@@ -25,7 +26,7 @@ const categories = [
     badge: 'Bridal Specials',
     icon: '✨',
     accentColor: '#0f2b48',
-    coverImage: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=900&q=80'
+    coverImage: '/images/placeholder.svg'
   },
   {
     id: 'wedding-garlands',
@@ -36,7 +37,7 @@ const categories = [
     badge: 'Royal Handcrafted',
     icon: '💐',
     accentColor: '#1a365d',
-    coverImage: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80'
+    coverImage: '/images/placeholder.svg'
   },
   {
     id: 'bouquet',
@@ -47,7 +48,7 @@ const categories = [
     badge: 'Artisan Crafted',
     icon: '🌹',
     accentColor: '#2563eb',
-    coverImage: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80'
+    coverImage: '/images/placeholder.svg'
   },
   {
     id: 'birthday-decorations',
@@ -58,7 +59,7 @@ const categories = [
     badge: 'Party Themes',
     icon: '🎉',
     accentColor: '#0284c7',
-    coverImage: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80'
+    coverImage: '/images/placeholder.svg'
   },
   {
     id: 'wedding-decoration',
@@ -69,7 +70,7 @@ const categories = [
     badge: 'Grand Events',
     icon: '💍',
     accentColor: '#1e40af',
-    coverImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80'
+    coverImage: '/images/placeholder.svg'
   }
 ];
 

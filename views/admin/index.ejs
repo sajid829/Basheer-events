@@ -1,53 +1,53 @@
 <%- include('../partials/header') %>
 
 <!-- Admin Private Header Bar -->
-<header style="background: #091a2c; border-bottom: 2px solid var(--navy-accent); padding: 0.75rem 0;">
-  <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-    <div style="display: flex; align-items: center; gap: 0.65rem;">
-      <img src="/images/logo.svg" alt="Admin Logo" width="34" height="34" />
-      <div>
-        <strong style="color: #ffffff; font-size: 1.05rem;"><%= shop.name %></strong>
-        <span style="display: block; font-size: 0.68rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em;">Administration Control Panel</span>
+<header style="background: #091a2c; border-bottom: 2px solid #1e40af; padding: 0.75rem 0;">
+  <div class="container admin-topbar">
+    <div style="display: flex; align-items: center; gap: 0.65rem; min-width: 0;">
+      <img src="/images/logo.svg" alt="Admin Logo" width="34" height="34" style="flex-shrink: 0;" />
+      <div style="min-width: 0;">
+        <strong style="color: #ffffff; font-size: 1rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= shop.name %></strong>
+        <span style="display: block; font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em;">Admin Control Panel</span>
       </div>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 0.75rem;">
-      <a href="/" class="btn btn-secondary btn-sm" target="_blank" title="View Public Catalog in new tab">
-        👁️ View Public Catalog
+    <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+      <a href="/" class="btn btn-secondary btn-sm" style="color: #e2e8f0; border-color: rgba(226,232,240,0.45);" target="_blank" title="View Public Catalog in new tab">
+        👁️ View Catalog
       </a>
-      <a href="/admin/logout" class="btn btn-sm" style="background: #ef4444; color: #ffffff; box-shadow: 0 2px 0 #991b1b;" title="Sign out of admin">
+      <a href="/admin/logout" class="btn btn-sm" style="background: #ef4444; color: #ffffff;" title="Sign out of admin">
         🚪 Sign Out
       </a>
     </div>
   </div>
 </header>
 
-<main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+<main class="container admin-main">
   <!-- ADMIN HEADER & STATUS -->
-  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
     <div>
-      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem;">
+      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
         <span class="badge" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Admin Console</span>
-        <span style="font-size: 0.8rem; color: #15803d; font-weight: 600;">● Authenticated Session</span>
+        <span style="font-size: 0.85rem; color: #15803d; font-weight: 600;">● Authenticated Session</span>
       </div>
-      <h1 style="font-size: 2rem; color: var(--primary);">Photo Catalog Management</h1>
-      <p style="font-size: 0.9rem; color: var(--text-muted);">
-        Manage shop catalog photos: upload in bulk to categories or remove photos.
+      <h1 style="font-size: clamp(1.5rem, 4.5vw, 2rem); color: var(--primary);">Photo Catalog Management</h1>
+      <p style="font-size: 1rem; color: var(--text-muted);">
+        Upload photos to categories or select multiple photos to delete.
       </p>
     </div>
 
     <!-- Storage & Optimization Status -->
-    <div style="background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.75rem 1.15rem; font-size: 0.82rem; box-shadow: var(--shadow-sm);">
+    <div style="background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.75rem 1rem; font-size: 0.9rem; box-shadow: var(--shadow-sm); width: 100%; max-width: 360px;">
       <div style="margin-bottom: 0.35rem;">
-        <strong>Storage Engine:</strong> 
+        <strong>Storage Engine:</strong>
         <% if (isCloudinaryConfigured) { %>
-          <span style="color: #15803d; font-weight: 600;">☁️ Cloudinary Auto-Optimized (q_auto, f_auto)</span>
+          <span style="color: #15803d; font-weight: 600;">☁️ Cloudinary (q_auto, f_auto)</span>
         <% } else { %>
-          <span style="color: #b45309; font-weight: 600;">📁 Local Server Storage (/uploads)</span>
+          <span style="color: #b45309; font-weight: 600;">⚠️ Cloudinary Not Configured</span>
         <% } %>
       </div>
       <div>
-        <strong>Total Photos in Catalog:</strong> 
+        <strong>Photos in this Category:</strong>
         <span style="color: var(--primary); font-weight: 700;"><%= totalPhotos %></span>
       </div>
     </div>
@@ -55,41 +55,34 @@
 
   <!-- ALERTS / NOTICES -->
   <% if (message) { %>
-    <div style="padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; 
+    <div style="padding: 1rem 1.15rem; border-radius: 12px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
       <%= message.type === 'success' ? 'background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;' : 'background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;' %>">
       <span style="font-size: 1.25rem;"><%= message.type === 'success' ? '✅' : '⚠️' %></span>
-      <span style="font-size: 0.92rem; font-weight: 500;"><%= message.text %></span>
+      <span style="font-size: 1rem; font-weight: 500;"><%= message.text %></span>
     </div>
   <% } %>
 
   <!-- FEATURE 1: DIRECT CLOUDINARY UPLOAD (browser → Cloudinary, no server bytes) -->
-  <section style="background: #ffffff; border-radius: 20px; border: 1px solid var(--border-subtle); padding: 2rem; margin-bottom: 3rem; box-shadow: var(--shadow-sm);">
+  <section class="admin-section-card" style="margin-bottom: 2rem;">
     <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
       <span style="font-size: 1.4rem;">📤</span>
       <h2 style="font-size: 1.35rem; color: var(--primary);">1. Upload Photos (Multiple at Once)</h2>
     </div>
-    <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-      Select multiple files from your computer or phone gallery. Photos upload directly to Cloudinary — no server size limit applies.
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+      Select multiple files from your computer or phone gallery. Photos upload directly to Cloudinary.
     </p>
 
     <% if (!isCloudinaryConfigured) { %>
-      <div style="padding: 1rem 1.25rem; border-radius: 10px; background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; font-size: 0.88rem;">
+      <div style="padding: 1rem 1.25rem; border-radius: 10px; background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; font-size: 0.95rem;">
         ⚠️ <strong>Cloudinary is not configured.</strong> Set <code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code> and <code>CLOUDINARY_API_SECRET</code> in your environment variables to enable photo uploads.
       </div>
     <% } else { %>
 
     <!-- Upload form fields (category, title, tags) -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;" id="upload-fields">
-      <!-- Category Selection (Required) -->
+    <div class="admin-upload-fields" id="upload-fields">
       <div>
-        <label for="upload-category" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
-          Target Category *
-        </label>
-        <select
-          id="upload-category"
-          required
-          style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem; background: #fff;"
-        >
+        <label for="upload-category" class="admin-field-label">Target Category *</label>
+        <select id="upload-category" required class="admin-field-input">
           <option value="" disabled selected>-- Choose Category --</option>
           <% categories.forEach(function(c) { %>
             <option value="<%= c.slug %>"><%= c.icon %> <%= c.name %></option>
@@ -97,45 +90,29 @@
         </select>
       </div>
 
-      <!-- Optional Title -->
       <div>
-        <label for="upload-title" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
-          Photo Title / Description (Optional)
-        </label>
-        <input
-          type="text"
-          id="upload-title"
-          placeholder="e.g. Royal Red Rose Pellikoduku Mala"
-          style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem;"
-        />
+        <label for="upload-title" class="admin-field-label">Photo Title / Description (Optional)</label>
+        <input type="text" id="upload-title" placeholder="e.g. Royal Red Rose Mala" class="admin-field-input" />
       </div>
 
-      <!-- Optional Tags -->
       <div>
-        <label for="upload-tags" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">
-          Search Tags (Comma separated)
-        </label>
-        <input
-          type="text"
-          id="upload-tags"
-          placeholder="e.g. rose, reception, grand, pink"
-          style="width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 0.92rem;"
-        />
+        <label for="upload-tags" class="admin-field-label">Search Tags (Comma separated)</label>
+        <input type="text" id="upload-tags" placeholder="e.g. rose, reception, grand" class="admin-field-input" />
       </div>
     </div>
 
     <!-- Drag & Drop / Click to Browse area -->
     <div
       id="upload-dropzone"
-      style="border: 2px dashed rgba(15, 43, 72, 0.35); border-radius: 14px; padding: 2.2rem 1rem; text-align: center; background: #f8fafc; cursor: pointer; margin-bottom: 1.25rem; transition: all 0.2s ease;"
+      class="admin-dropzone"
       onclick="document.getElementById('photos-input').click()"
     >
-      <div style="font-size: 2.4rem; margin-bottom: 0.4rem;">📷</div>
-      <p style="font-size: 0.98rem; font-weight: 600; color: var(--primary); margin-bottom: 0.25rem;">
-        Drag &amp; Drop photos here, or <span style="color: var(--navy-accent); text-decoration: underline;">click to browse</span>
+      <div style="font-size: 2.2rem; margin-bottom: 0.35rem;">📷</div>
+      <p style="font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.25rem;">
+        Tap to browse or drag &amp; drop photos
       </p>
-      <p style="font-size: 0.82rem; color: var(--text-muted);">
-        Select up to 30 photos at once. Supported formats: JPG, PNG, WebP, AVIF.
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Select multiple photos at once (JPG, PNG, WebP, AVIF).
       </p>
       <input
         type="file"
@@ -147,15 +124,14 @@
     </div>
 
     <!-- Preview + progress area -->
-    <div style="margin-bottom: 1.5rem;">
-      <div id="selected-photos-count" style="font-size: 0.86rem; font-weight: 600; color: var(--navy-accent); margin-bottom: 0.6rem;"></div>
-      <!-- Per-file progress bars injected here by JS -->
+    <div style="margin-bottom: 1.25rem;">
+      <div id="selected-photos-count" style="font-size: 0.92rem; font-weight: 600; color: var(--navy-accent); margin-bottom: 0.6rem;"></div>
       <div id="upload-progress-list" style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem;"></div>
       <div id="upload-preview-container" class="admin-preview-grid"></div>
     </div>
 
     <!-- Upload Button -->
-    <button type="button" class="btn btn-primary" id="admin-upload-btn" style="padding: 0.85rem 2.2rem; font-size: 1rem;">
+    <button type="button" class="btn btn-primary" id="admin-upload-btn" style="padding: 0.85rem 1.75rem; font-size: 1rem; width: 100%; max-width: 320px;">
       <span>Upload Selected Photos</span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polyline points="17 8 12 3 7 8"></polyline>
@@ -166,26 +142,25 @@
     <% } %>
   </section>
 
-  <!-- FEATURE 2: DELETE PHOTOS & MANAGEMENT -->
-  <section style="background: #ffffff; border-radius: 20px; border: 1px solid var(--border-subtle); padding: 2rem; box-shadow: var(--shadow-sm);">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+  <!-- FEATURE 2: MANAGE & BULK DELETE PHOTOS -->
+  <section class="admin-section-card">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
       <div>
         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.2rem;">
           <span style="font-size: 1.4rem;">🗑️</span>
           <h2 style="font-size: 1.35rem; color: var(--primary);">2. Manage &amp; Delete Photos</h2>
         </div>
-        <p style="font-size: 0.86rem; color: var(--text-muted);">
-          Review catalog images and permanently delete photos one by one or in bulk.
+        <p style="font-size: 0.95rem; color: var(--text-muted);">
+          Select photos using the checkboxes and tap Delete Selected.
         </p>
       </div>
 
-      <!-- Category Filter Pills (individual categories only, no "All") -->
-      <div style="display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.3rem; flex-wrap: wrap;">
+      <!-- Category Filter Pills -->
+      <div class="admin-category-pills">
         <% categories.forEach(function(c) { %>
-          <a 
-            href="/admin?category=<%= c.slug %>" 
+          <a
+            href="/admin?category=<%= c.slug %>"
             class="category-pill <%= categoryFilter === c.slug ? 'active' : '' %>"
-            style="font-size: 0.8rem; padding: 0.4rem 0.85rem;"
           >
             <%= c.icon %> <%= c.name %> (<%= categoryCounts[c.slug] || 0 %>)
           </a>
@@ -193,58 +168,54 @@
       </div>
     </div>
 
-    <!-- Bulk Action Toolbar (shown when photos exist) -->
+    <!-- Sticky Bulk Delete Toolbar -->
     <% if (photos && photos.length > 0) { %>
-      <div id="bulk-toolbar" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: 10px; margin-bottom: 1.25rem;">
-        <!-- Select All checkbox -->
-        <label style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 600; color: var(--text-main); cursor: pointer; user-select: none;">
-          <input type="checkbox" id="select-all-photos" style="width: 16px; height: 16px; cursor: pointer; accent-color: #0f2b48;">
-          Select All
+      <div id="bulk-toolbar" class="admin-bulk-toolbar">
+        <label class="admin-select-all-label">
+          <input type="checkbox" id="select-all-photos" class="admin-select-all-cb">
+          <span>Select All</span>
         </label>
 
-        <span style="color: var(--border-subtle);">|</span>
-
-        <!-- Selected count badge -->
-        <span id="selected-count-badge" style="font-size: 0.82rem; color: var(--text-muted);">
-          0 photos selected
+        <span id="selected-count-badge" class="admin-selected-count">
+          0 selected
         </span>
 
-        <!-- Delete Selected button (disabled until selection) -->
         <button
+          type="button"
           id="bulk-delete-btn"
           disabled
           data-category="<%= categoryFilter %>"
-          style="margin-left: auto; padding: 0.5rem 1.1rem; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; transition: background 0.2s; opacity: 0.5;"
+          class="admin-bulk-delete-btn"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
           </svg>
-          Delete Selected
+          <span>Delete Selected</span>
         </button>
       </div>
     <% } %>
 
-    <!-- Photos Grid for Delete Management -->
+    <!-- Photos Grid (Checkboxes + Sticky Delete Selected, no per-card Delete button) -->
     <% if (photos && photos.length > 0) { %>
       <div class="admin-photo-grid" id="admin-photo-grid">
         <% photos.forEach(function(photo) { %>
           <div class="admin-photo-card" data-photo-id="<%= photo.id %>">
             <div class="admin-photo-thumb">
-              <!-- Bulk select checkbox overlay -->
-              <label class="photo-checkbox-label" title="Select for bulk delete">
+              <label class="photo-checkbox-label" title="Select photo">
                 <input
                   type="checkbox"
                   class="photo-select-cb"
                   data-photo-id="<%= photo.id %>"
                   data-photo-title="<%= photo.title %>"
+                  aria-label="Select <%= photo.title %>"
                 >
                 <span class="photo-checkbox-mark"></span>
               </label>
 
-              <img 
-                src="<%= photo.thumbnailUrl %>" 
-                alt="<%= photo.title %>" 
+              <img
+                src="<%= photo.thumbnailUrl %>"
+                alt="<%= photo.title %>"
                 loading="lazy"
               />
               <span class="admin-photo-badge">
@@ -259,29 +230,13 @@
               <div class="admin-photo-date">
                 Added: <%= new Date(photo.createdAt).toLocaleDateString() %>
               </div>
-
-              <!-- Single Delete Form (Safe POST with confirmation) -->
-              <form action="/admin/delete/<%= photo.id %>" method="POST" style="margin: 0; margin-top: 0.75rem;" class="single-delete-form">
-                <input type="hidden" name="returnCategory" value="<%= categoryFilter %>">
-                <button 
-                  type="submit" 
-                  class="delete-photo-btn"
-                  data-photo-title="<%= photo.title %>"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                  </svg>
-                  <span>Delete Photo</span>
-                </button>
-              </form>
             </div>
           </div>
         <% }); %>
       </div>
 
     <% } else { %>
-      <div style="text-align: center; padding: 3.5rem 1rem; color: var(--text-muted); background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border-subtle);">
+      <div style="text-align: center; padding: 3rem 1rem; color: var(--text-muted); background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border-subtle); font-size: 1rem;">
         <p>No photos in this category yet. Use the upload box above to add photos!</p>
       </div>
     <% } %>
@@ -289,6 +244,159 @@
 </main>
 
 <style>
+  :root {
+    --primary: #0f2b48;
+    --navy-accent: #1e40af;
+  }
+
+  .admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .admin-main {
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .admin-section-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid var(--border-subtle);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+  }
+  @media (min-width: 600px) {
+    .admin-section-card { padding: 2rem; border-radius: 20px; }
+  }
+
+  .admin-upload-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .admin-upload-fields {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .admin-field-label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--primary);
+  }
+
+  .admin-field-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    color: var(--text-main);
+  }
+
+  .admin-dropzone {
+    border: 2px dashed rgba(15, 43, 72, 0.35);
+    border-radius: 14px;
+    padding: 1.75rem 1rem;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .admin-category-pills {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* Sticky bulk delete bar */
+  .admin-bulk-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0.75rem 0.9rem;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 12px rgba(15, 43, 72, 0.1);
+  }
+
+  .admin-select-all-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .admin-select-all-cb {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #0f2b48;
+  }
+
+  .admin-selected-count {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .admin-bulk-delete-btn {
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0.55rem 1.15rem;
+    background: #dc2626;
+    border: 1px solid #b91c1c;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background 0.18s, opacity 0.18s;
+  }
+  .admin-bulk-delete-btn:disabled {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  @media (max-width: 440px) {
+    .admin-bulk-delete-btn {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
   .admin-preview-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
@@ -305,6 +413,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    image-orientation: from-image;
   }
   .preview-file-name {
     position: absolute;
@@ -313,7 +422,7 @@
     right: 0;
     background: rgba(15, 43, 72, 0.8);
     color: #fff;
-    font-size: 0.62rem;
+    font-size: 0.65rem;
     padding: 2px 4px;
     white-space: nowrap;
     overflow: hidden;
@@ -329,12 +438,12 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-main);
   }
   .upload-progress-bar-wrap {
     flex: 1;
-    height: 6px;
+    height: 7px;
     background: #e2e8f0;
     border-radius: 4px;
     overflow: hidden;
@@ -348,26 +457,34 @@
   }
   .upload-progress-label {
     min-width: 90px;
+    max-width: 140px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .upload-progress-status {
-    min-width: 60px;
+    min-width: 65px;
     text-align: right;
     font-weight: 600;
   }
   .upload-status-done  { color: #15803d; }
   .upload-status-error { color: #991b1b; }
 
-  /* ── Manage & Delete Photos – uniform grid ── */
+  /* ── Manage & Delete Photos – uniform 2-col mobile grid ── */
   .admin-photo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1.15rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+    margin-top: 1rem;
     align-items: start;
   }
+  @media (min-width: 640px) {
+    .admin-photo-grid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.15rem;
+    }
+  }
+
   .admin-photo-card {
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
@@ -376,8 +493,10 @@
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
+    cursor: pointer;
+    user-select: none;
   }
-  /* Uniform square thumbnail – object-fit: cover handles any aspect ratio cleanly */
+
   .admin-photo-thumb {
     position: relative;
     width: 100%;
@@ -391,11 +510,12 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+    image-orientation: from-image;
     display: block;
   }
   .admin-photo-badge {
     position: absolute;
-    top: 8px;
+    bottom: 8px;
     left: 8px;
     background: rgba(15, 43, 72, 0.85);
     color: #fff;
@@ -405,107 +525,86 @@
     border-radius: 4px;
     text-transform: capitalize;
     line-height: 1.4;
+    max-width: calc(100% - 16px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .admin-photo-info {
-    padding: 0.8rem;
+    padding: 0.65rem 0.75rem;
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
   }
   .admin-photo-title {
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-main);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .admin-photo-date {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     color: var(--text-light);
   }
-  .delete-photo-btn {
-    width: 100%;
-    padding: 0.5rem;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    transition: background 0.2s;
-  }
-  .delete-photo-btn:hover {
-    background: #fee2e2;
-  }
 
-  /* Responsive tweaks */
-  @media (max-width: 480px) {
-    .admin-photo-grid {
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 0.8rem;
-    }
-  }
-
-  /* ── Bulk-select checkbox overlay on each photo card ── */
+  /* ── Large phone-friendly checkbox tap target (44x44) ── */
   .photo-checkbox-label {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 2px;
+    right: 2px;
     z-index: 10;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
-  /* Hide the native checkbox */
   .photo-checkbox-label input[type="checkbox"] {
     position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
   }
-  /* Custom checkbox mark */
   .photo-checkbox-mark {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
-    border: 2px solid rgba(255,255,255,0.85);
-    background: rgba(15, 43, 72, 0.45);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 2px solid #ffffff;
+    background: rgba(15, 43, 72, 0.65);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
     transition: background 0.15s, border-color 0.15s;
     flex-shrink: 0;
   }
   .photo-checkbox-mark::after {
     content: '';
     display: block;
-    width: 5px;
-    height: 9px;
-    border: 2px solid #fff;
+    width: 7px;
+    height: 12px;
+    border: 2.5px solid #fff;
     border-top: none;
     border-left: none;
-    transform: rotate(45deg) translate(3px, 0px);
+    transform: rotate(45deg) translate(-1px, -1px);
     opacity: 0;
     transition: opacity 0.15s;
   }
   .photo-checkbox-label input:checked ~ .photo-checkbox-mark {
     background: #0f2b48;
-    border-color: #fff;
+    border-color: #ffffff;
   }
   .photo-checkbox-label input:checked ~ .photo-checkbox-mark::after {
     opacity: 1;
   }
+
   /* Highlight selected card */
   .admin-photo-card.is-selected {
-    outline: 2.5px solid #0f2b48;
-    outline-offset: -2px;
+    outline: 3px solid #0f2b48;
+    outline-offset: -3px;
     background: #eef3f9;
   }
   .admin-photo-card.is-selected .admin-photo-thumb {
@@ -516,7 +615,7 @@
 <script src="/js/admin.js"></script>
 
 <footer class="site-footer" style="padding-top: 2rem;">
-  <div class="container" style="text-align: center; font-size: 0.82rem; color: #64748b;">
+  <div class="container" style="text-align: center; font-size: 0.9rem; color: #94a3b8; padding-bottom: 1.5rem;">
     &copy; <%= new Date().getFullYear() %> <%= shop.name %> Admin Control Panel
   </div>
 </footer>

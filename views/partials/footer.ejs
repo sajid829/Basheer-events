@@ -126,7 +126,8 @@ const mobileToggle = document.getElementById('mobile-nav-toggle');
 const mobileNav    = document.getElementById('mobile-nav-menu');
 if (mobileToggle && mobileNav) {
   mobileToggle.addEventListener('click', () => {
-    mobileNav.classList.toggle('open');
+    const isOpen = mobileNav.classList.toggle('open');
+    mobileToggle.setAttribute('aria-expanded', String(isOpen));
   });
 }
 

@@ -35,6 +35,8 @@ router.get('/', async (req, res) => {
   const limit  = 40;
 
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+
     const data = await photoService.getAllPhotos({ category: categoryFilter, search, page, limit });
     const categoryCounts = await photoService.getCategoryCounts();
 
@@ -47,7 +49,11 @@ router.get('/', async (req, res) => {
     if (req.query.uploaded) {
       message = { type: 'success', text: `Successfully uploaded ${req.query.uploaded} photo(s) to the catalog!` };
     } else if (req.query.deleted) {
-      message = { type: 'success', text: 'Photo deleted successfully from the catalog and cloud storage.' };
+      const countNum = parseInt(req.query.deleted, 10);
+      const deletedText = !isNaN(countNum) && countNum > 0
+        ? `Successfully deleted ${countNum} photo${countNum === 1 ? '' : 's'} from Cloudinary and MongoDB.`
+        : 'Selected photo(s) deleted successfully from Cloudinary and MongoDB.';
+      message = { type: 'success', text: deletedText };
     } else if (req.query.error) {
       message = { type: 'danger', text: req.query.error };
     }

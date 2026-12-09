@@ -6,16 +6,9 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Menu Toggle
-  const mobileNavBtn = document.getElementById('mobile-nav-toggle');
-  const mobileMenu = document.getElementById('mobile-nav-menu');
-  if (mobileNavBtn && mobileMenu) {
-    mobileNavBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-    });
-  }
+  // 1. Mobile Menu Toggle is handled globally in footer.ejs
 
-  // 2. QR Code Modal
+  // 2. QR Code Modal (uses .open class matching style.css)
   const qrTriggers = document.querySelectorAll('.open-qr-modal');
   const qrModal = document.getElementById('qr-share-modal');
   const qrClose = document.getElementById('qr-modal-close');
@@ -24,23 +17,24 @@ document.addEventListener('DOMContentLoaded', () => {
     qrTriggers.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        qrModal.classList.add('active');
+        qrModal.classList.add('open');
       });
     });
 
     qrClose?.addEventListener('click', () => {
-      qrModal.classList.remove('active');
+      qrModal.classList.remove('open');
     });
 
     qrModal.addEventListener('click', (e) => {
       if (e.target === qrModal) {
-        qrModal.classList.remove('active');
+        qrModal.classList.remove('open');
       }
     });
   }
 
-  // 3. Tasteful Lightweight 3D Tilt on Category Cards (Desktop)
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth >= 768) {
+  // 3. Tasteful Lightweight 3D Tilt on Category Cards (hover-capable devices only)
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (supportsHover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const categoryCards = document.querySelectorAll('.category-card');
     categoryCards.forEach(card => {
       let isHovered = false;
@@ -97,16 +91,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.fullscreenViewer.setPhotos(photos);
   }
 
-  // Grid click delegation: open fullscreen viewer
+  // Grid click & keyboard delegation: open fullscreen viewer
   galleryGrid.addEventListener('click', (e) => {
     const item = e.target.closest('.photo-item');
     if (!item) return;
 
     const photoIndex = parseInt(item.dataset.index, 10);
-    const thumbImg = item.querySelector('img');
-
     if (!isNaN(photoIndex) && window.fullscreenViewer) {
-      window.fullscreenViewer.open(photoIndex, thumbImg);
+      window.fullscreenViewer.open(photoIndex);
+    }
+  });
+
+  galleryGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const item = e.target.closest('.photo-item');
+    if (!item) return;
+    e.preventDefault();
+    const photoIndex = parseInt(item.dataset.index, 10);
+    if (!isNaN(photoIndex) && window.fullscreenViewer) {
+      window.fullscreenViewer.open(photoIndex);
     }
   });
 

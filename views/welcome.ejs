@@ -17,33 +17,25 @@
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
 
   <style>
-    /* Welcome page inline overrides */
     body { background: #0d2218; }
   </style>
 </head>
 <body>
 
-  <!-- Animated Backdrop -->
+  <!-- Lightweight Animated Backdrop -->
   <div class="animated-floral-scene" aria-hidden="true">
     <canvas id="petals-canvas"></canvas>
 
-    <!-- Gold ambient orbs -->
-    <div class="floating-blossoms">
-      <div class="blossom-bubble"></div>
-      <div class="blossom-bubble"></div>
-      <div class="blossom-bubble"></div>
-    </div>
-
     <!-- Botanical Stems at Bottom -->
     <div class="swaying-garden-bottom">
-      <svg class="garden-stem sway-1" width="110" height="150" viewBox="0 0 100 150" fill="none">
+      <svg class="garden-stem" width="110" height="150" viewBox="0 0 100 150" fill="none">
         <path d="M50 150 C 50 90 20 40 45 10" stroke="#2a5c40" stroke-width="4" stroke-linecap="round"/>
         <circle cx="45" cy="10" r="13" fill="#c9a84c" opacity="0.7"/>
         <circle cx="45" cy="10" r="5" fill="#fdf6e3"/>
         <ellipse cx="32" cy="72" rx="13" ry="6" fill="#1a3d2b" transform="rotate(-30 32 72)"/>
       </svg>
 
-      <svg class="garden-stem sway-2" width="140" height="170" viewBox="0 0 100 170" fill="none">
+      <svg class="garden-stem" width="140" height="170" viewBox="0 0 100 170" fill="none">
         <path d="M50 170 C 50 110 80 50 55 15" stroke="#1a3d2b" stroke-width="4.5" stroke-linecap="round"/>
         <circle cx="55" cy="15" r="17" fill="#8b6914"/>
         <circle cx="55" cy="15" r="8" fill="#c9a84c"/>
@@ -51,24 +43,11 @@
         <ellipse cx="68" cy="80" rx="16" ry="7" fill="#2a5c40" transform="rotate(35 68 80)"/>
       </svg>
 
-      <svg class="garden-stem sway-3" width="105" height="135" viewBox="0 0 100 135" fill="none">
+      <svg class="garden-stem" width="105" height="135" viewBox="0 0 100 135" fill="none">
         <path d="M50 135 C 50 80 30 30 50 10" stroke="#2a5c40" stroke-width="3.5" stroke-linecap="round"/>
         <circle cx="50" cy="10" r="12" fill="#c9a84c" opacity="0.8"/>
         <circle cx="50" cy="10" r="5" fill="#0d2218"/>
         <ellipse cx="38" cy="62" rx="11" ry="6" fill="#1a3d2b" transform="rotate(-25 38 62)"/>
-      </svg>
-
-      <svg class="garden-stem sway-1" width="125" height="165" viewBox="0 0 100 165" fill="none">
-        <path d="M50 165 C 50 100 70 40 50 12" stroke="#1a3d2b" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="50" cy="12" r="15" fill="#8b6914"/>
-        <circle cx="50" cy="12" r="7" fill="#e8c96e"/>
-        <ellipse cx="62" cy="88" rx="14" ry="7" fill="#2a5c40" transform="rotate(30 62 88)"/>
-      </svg>
-
-      <svg class="garden-stem sway-2" width="95" height="120" viewBox="0 0 100 120" fill="none">
-        <path d="M50 120 C 50 75 25 35 50 8" stroke="#2a5c40" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="50" cy="8" r="10" fill="#c9a84c" opacity="0.7"/>
-        <circle cx="50" cy="8" r="4" fill="#fdf6e3"/>
       </svg>
     </div>
   </div>
@@ -109,7 +88,7 @@
       </div>
 
       <!-- Location badge -->
-      <div style="margin-top:2rem; font-size:0.75rem; color:rgba(201,168,76,0.55); font-weight:500; letter-spacing:0.12em; text-transform:uppercase;">
+      <div style="margin-top:2rem; font-size:0.85rem; color:rgba(201,168,76,0.7); font-weight:500; letter-spacing:0.1em; text-transform:uppercase;">
         Guntur, Andhra Pradesh &bull; Est. Since 1995
       </div>
     </div>
@@ -118,12 +97,13 @@
   <!-- Petal canvas engine -->
   <script src="/js/petals.js"></script>
 
-  <!-- 3D parallax on welcome card -->
+  <!-- 3D tilt only on hover-capable desktop pointers -->
   <script>
     (function() {
       const card = document.getElementById('welcome-card');
       const wrap = document.getElementById('welcome-wrap');
-      if (!card || !wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!card || !wrap || !supportsHover || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       wrap.addEventListener('mousemove', (e) => {
         const rect = wrap.getBoundingClientRect();

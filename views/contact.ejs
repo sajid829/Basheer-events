@@ -1,17 +1,39 @@
 <%- include('partials/header') %>
 <%- include('partials/navbar') %>
 
-<main class="container" style="padding-top:2.5rem; padding-bottom:4.5rem;">
+<main class="container" style="padding-top:2rem; padding-bottom:4rem;">
 
   <!-- Page Header -->
-  <div style="text-align:center; max-width:620px; margin:0 auto 2.5rem;">
+  <div style="text-align:center; max-width:620px; margin:0 auto 2rem;">
     <div class="section-label">Visit Our Shop &amp; Inquire</div>
-    <h1 style="font-family:var(--font-serif); font-size:clamp(2rem,4vw,2.8rem); color:var(--forest-dark); margin-bottom:0.6rem;">
+    <h1 style="font-family:var(--font-serif); font-size:clamp(1.85rem,5vw,2.8rem); color:var(--forest-dark); margin-bottom:0.6rem;">
       Contact &amp; Shop Location
     </h1>
-    <p style="font-size:0.95rem; color:var(--text-muted); line-height:1.7;">
-      We are open 7 days a week in the heart of Guntur. Visit us to see fresh flower samples or reach out via WhatsApp for custom bookings.
+    <p style="font-size:1rem; color:var(--text-muted); line-height:1.65;">
+      Open 7 days a week in Guntur. Call or message us on WhatsApp for bookings.
     </p>
+  </div>
+
+  <!-- Big Mobile-First Quick Action Buttons -->
+  <div class="contact-quick-actions">
+    <a href="tel:<%= shop.phone.replace(/[^0-9+]/g, '') %>" class="btn btn-forest contact-big-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Tap to Call: <%= shop.phone %>
+    </a>
+
+    <a
+      href="https://wa.me/<%= shop.whatsapp.replace(/[^0-9]/g, '') %>?text=<%= encodeURIComponent('Hello Guntur Flowers & Events, I would like to inquire about garland and event decor services.') %>"
+      class="btn btn-whatsapp contact-big-btn"
+      target="_blank"
+      rel="noopener"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.983.536 1.761.78 2.791.78h.005c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.768c0 5.523-4.477 10-10 10-1.748 0-3.385-.45-4.819-1.238l-4.181 1.096 1.115-4.081c-.886-1.503-1.385-3.255-1.385-5.127 0-5.523 4.477-10 10-10s10 4.477 10 10z"/>
+      </svg>
+      Tap to Chat on WhatsApp
+    </a>
   </div>
 
   <!-- Success Message -->
@@ -19,59 +41,28 @@
     <div class="alert-success" style="max-width:600px; margin:0 auto 2rem;">
       <div style="font-size:1.5rem; margin-bottom:0.3rem;">🎉</div>
       <strong>Thank you for contacting Guntur Flowers &amp; Events!</strong>
-      <p style="font-size:0.88rem; margin-top:0.3rem;">Our team will call or WhatsApp you shortly.</p>
+      <p style="font-size:1rem; margin-top:0.3rem;">Our team will call or WhatsApp you shortly.</p>
     </div>
   <% } %>
 
-  <!-- Contact Cards -->
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; margin-bottom:3rem;">
-
-    <!-- Phone -->
-    <div class="contact-card">
-      <div class="contact-card-icon">📞</div>
-      <h3>Direct Calling</h3>
-      <p>Call for urgent bookings, today's flower prices, or Muhurtham garland slots.</p>
-      <a href="tel:<%= shop.phone %>" class="btn btn-forest btn-sm" style="width:100%; justify-content:center;">
-        <%= shop.phone %>
-      </a>
-    </div>
-
-    <!-- WhatsApp -->
-    <div class="contact-card">
-      <div class="contact-card-icon">💬</div>
-      <h3>WhatsApp Chat</h3>
-      <p>Send photo references, request custom quotes, or confirm wedding dates.</p>
-      <a
-        href="https://wa.me/<%= shop.whatsapp.replace(/[^0-9]/g, '') %>?text=<%= encodeURIComponent('Hello Guntur Flowers & Events, I would like to inquire about garland and event decor services.') %>"
-        class="btn btn-whatsapp btn-sm"
-        style="width:100%; justify-content:center;"
-        target="_blank"
-        rel="noopener"
-      >
-        Chat on WhatsApp
-      </a>
-    </div>
-
-    <!-- Address -->
-    <div class="contact-card">
-      <div class="contact-card-icon">📍</div>
-      <h3>Shop Address</h3>
-      <p><%= shop.address %></p>
-      <div style="font-size:0.8rem; font-weight:600; color:var(--gold-dark);">⏰ Daily: 5:00 AM – 10:00 PM</div>
-    </div>
-
+  <!-- Shop Info Card -->
+  <div class="contact-card" style="margin-bottom:2rem;">
+    <div class="contact-card-icon">📍</div>
+    <h3>Shop Address &amp; Timings</h3>
+    <p style="font-size:1rem;"><%= shop.address %></p>
+    <div style="font-size:0.95rem; font-weight:600; color:var(--gold-dark);">⏰ Open Daily: 5:00 AM – 10:00 PM</div>
   </div>
 
   <!-- Map + Form -->
-  <div style="display:grid; grid-template-columns:1fr; gap:2rem;">
+  <div class="contact-main-grid">
 
     <!-- Google Map -->
-    <div class="panel" style="padding:0; overflow:hidden;">
-      <div style="padding:1.25rem 1.5rem; border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--forest-dark);">Find Us on Google Maps</h3>
-        <span style="font-size:0.8rem; color:var(--text-muted);">Guntur, Andhra Pradesh</span>
+    <div class="panel" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+      <div style="padding:1rem 1.25rem; border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:var(--forest-dark);">Find Us on Google Maps</h3>
+        <span style="font-size:0.9rem; color:var(--text-muted);">Guntur, Andhra Pradesh</span>
       </div>
-      <div style="height:360px;">
+      <div style="height:320px; flex:1; min-height:320px;">
         <iframe
           src="<%= shop.mapsUrl %>"
           width="100%"
@@ -86,15 +77,15 @@
     </div>
 
     <!-- Inquiry Form -->
-    <div class="panel" style="max-width:700px; margin:0 auto; width:100%;">
-      <div style="text-align:center; margin-bottom:1.75rem;">
+    <div class="panel" style="width:100%;">
+      <div style="text-align:center; margin-bottom:1.5rem;">
         <div class="section-label">Book a Consultation</div>
         <h3 style="font-family:var(--font-serif); font-size:1.5rem; color:var(--forest-dark); margin-bottom:0.35rem;">Request a Decor Consultation</h3>
-        <p style="font-size:0.86rem; color:var(--text-muted);">Share your event details and our master decorator will get in touch with you.</p>
+        <p style="font-size:1rem; color:var(--text-muted);">Share your event details and our team will reach out to you.</p>
       </div>
 
       <form action="/contact" method="POST">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:0;">
+        <div class="contact-form-row">
           <div class="form-group">
             <label for="inq-name" class="form-label">Your Name *</label>
             <input type="text" id="inq-name" name="name" required placeholder="e.g. Ramesh Kumar" class="form-input" />
@@ -128,7 +119,7 @@
           ></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem; margin-top:0.5rem;">
+        <button type="submit" class="btn btn-primary" style="width:100%; min-height:48px; padding:0.85rem; font-size:1rem; margin-top:0.5rem;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           Send Inquiry to Shop
         </button>

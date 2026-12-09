@@ -1,6 +1,5 @@
 /* ===============================================================
-   GUNTUR FLOWERS — ANIMATIONS (Luxury Wedding Aesthetic)
-   Forest Green · Ivory · Antique Gold
+   GUNTUR FLOWERS — ANIMATIONS (Mobile-First & Lightweight)
    =============================================================== */
 
 /* ── Welcome Page Scene ── */
@@ -9,60 +8,21 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    #0d2218 0%,
-    #1a3d2b 30%,
-    #14321f 60%,
-    #0d2218 100%
-  );
-  background-size: 300% 300%;
-  animation: luxuryShift 18s ease infinite alternate;
-}
-
-@keyframes luxuryShift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  background: linear-gradient(155deg, #0d2218 0%, #1a3d2b 55%, #0d2218 100%);
 }
 
 #petals-canvas {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   display: block;
   z-index: 1;
-}
-
-/* Gold orb bubbles */
-.floating-blossoms {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.blossom-bubble {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, rgba(201,168,76,0) 70%);
-  filter: blur(8px);
-  animation: floatOrb 16s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.blossom-bubble:nth-child(1) { width:260px; height:260px; top:8%;  left:6%;  animation-duration:18s; }
-.blossom-bubble:nth-child(2) { width:340px; height:340px; top:50%; right:4%; animation-duration:22s; animation-delay:-5s; }
-.blossom-bubble:nth-child(3) { width:180px; height:180px; bottom:12%; left:18%; animation-duration:14s; animation-delay:-3s; }
-
-@keyframes floatOrb {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(40px, -40px) scale(1.1); }
-  100% { transform: translate(-30px, 30px) scale(0.92); }
 }
 
 /* Botanical stems at bottom of welcome */
@@ -71,24 +31,23 @@
   bottom: -5px;
   left: 0;
   width: 100%;
-  height: 160px;
+  height: 140px;
   z-index: 3;
   pointer-events: none;
   display: flex;
   justify-content: space-around;
   align-items: flex-end;
-  opacity: 0.6;
+  opacity: 0.55;
 }
-@media (min-width: 768px) { .swaying-garden-bottom { height: 200px; } }
 
-.garden-stem { transform-origin: bottom center; will-change: transform; }
-.garden-stem.sway-1 { animation: swaySoft 5s ease-in-out infinite alternate; }
-.garden-stem.sway-2 { animation: swaySoft 7s ease-in-out infinite alternate-reverse; }
-.garden-stem.sway-3 { animation: swaySoft 4.5s ease-in-out infinite alternate; }
+@media (min-width: 768px) {
+  .swaying-garden-bottom {
+    height: 190px;
+  }
+}
 
-@keyframes swaySoft {
-  0%   { transform: rotate(-4deg); }
-  100% { transform: rotate(4.5deg); }
+.garden-stem {
+  transform-origin: bottom center;
 }
 
 /* ── Welcome Card ── */
@@ -96,185 +55,165 @@
   position: relative;
   z-index: 10;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
-  perspective: 1200px;
+  padding: 1.5rem 1rem;
 }
 
 .glass-welcome-card {
   width: 100%;
   max-width: 500px;
-  background: rgba(253,246,227,0.1);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1.5px solid rgba(201,168,76,0.3);
-  border-radius: 28px;
-  box-shadow:
-    0 32px 64px -16px rgba(0,0,0,0.5),
-    0 4px 16px rgba(0,0,0,0.2),
-    inset 0 1px 0 rgba(201,168,76,0.2);
-  padding: 3.25rem 2.5rem;
+  background: rgba(13, 34, 24, 0.85);
+  border: 1.5px solid rgba(201, 168, 76, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  padding: 2.25rem 1.35rem;
   text-align: center;
-  animation: welcomeEntrance 0.95s cubic-bezier(0.16,1,0.3,1) forwards;
-  will-change: transform;
-  transform-style: preserve-3d;
-  transition: transform 0.28s ease-out;
+  animation: welcomeEntrance 0.45s ease-out forwards;
+}
+
+@media (min-width: 600px) {
+  .glass-welcome-card {
+    padding: 3rem 2.25rem;
+    border-radius: 28px;
+  }
 }
 
 @keyframes welcomeEntrance {
-  0%   { opacity: 0; transform: translateY(40px) scale(0.94); }
-  100% { opacity: 1; transform: none; }
-}
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 
-.glass-welcome-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 20%; right: 20%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.6), transparent);
-  border-radius: 50%;
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .welcome-logo-badge {
   display: inline-flex;
   padding: 0.75rem;
-  background: rgba(201,168,76,0.1);
+  background: rgba(201, 168, 76, 0.12);
   border-radius: 50%;
-  border: 1.5px solid rgba(201,168,76,0.3);
-  margin-bottom: 1.5rem;
-  transform: translateZ(25px);
-  transition: transform 0.3s ease;
+  border: 1.5px solid rgba(201, 168, 76, 0.35);
+  margin-bottom: 1.25rem;
+  transition: transform 0.25s ease;
 }
-.glass-welcome-card:hover .welcome-logo-badge { transform: translateZ(40px) scale(1.06); }
 
 .welcome-title {
   font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  font-size: 2.15rem;
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
   font-weight: 700;
   color: #fdf6e3;
   line-height: 1.2;
   margin-bottom: 0.5rem;
-  transform: translateZ(18px);
 }
-@media (min-width: 600px) { .welcome-title { font-size: 2.5rem; } }
 
 .welcome-tagline {
-  font-size: 0.95rem;
-  color: rgba(253,246,227,0.65);
-  margin-bottom: 2.25rem;
+  font-size: 1rem;
+  color: rgba(253, 246, 227, 0.78);
+  margin-bottom: 1.75rem;
   line-height: 1.6;
-  transform: translateZ(12px);
 }
 
-/* Gold shimmer divider */
 .welcome-divider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 0 auto 2.25rem;
+  margin: 0 auto 1.75rem;
   max-width: 200px;
 }
+
 .welcome-divider::before,
 .welcome-divider::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(201,168,76,0.4);
-}
-.welcome-divider-gem { color: #c9a84c; font-size: 0.75rem; }
-
-/* ── Page Entrance Animations ── */
-.stagger-card {
-  opacity: 0;
-  transform: translateY(28px);
-  animation: fadeInUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  background: rgba(201, 168, 76, 0.4);
 }
 
-.categories-grid .category-card:nth-child(1) { animation-delay: 0.05s; }
-.categories-grid .category-card:nth-child(2) { animation-delay: 0.12s; }
-.categories-grid .category-card:nth-child(3) { animation-delay: 0.19s; }
-.categories-grid .category-card:nth-child(4) { animation-delay: 0.26s; }
-.categories-grid .category-card:nth-child(5) { animation-delay: 0.33s; }
-.categories-grid .category-card:nth-child(6) { animation-delay: 0.40s; }
+.welcome-divider-gem {
+  color: #c9a84c;
+  font-size: 0.75rem;
+}
+
+/* 3D / Hover lift only on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+  .welcome-page-wrap {
+    perspective: 1200px;
+  }
+
+  .glass-welcome-card {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(253, 246, 227, 0.1);
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+  }
+
+  .glass-welcome-card:hover .welcome-logo-badge {
+    transform: translateZ(24px) scale(1.05);
+  }
+}
+
+/* Simple entrance for desktop; instant render on phones to avoid lag */
+.stagger-card,
+.photo-item-fade,
+.slide-up {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stagger-card {
+    animation: fadeInUp 0.4s ease-out both;
+  }
+
+  .photo-item-fade {
+    animation: fadeInUp 0.3s ease-out both;
+  }
+}
 
 @keyframes fadeInUp {
-  0%   { opacity: 0; transform: translateY(28px); }
-  100% { opacity: 1; transform: none; }
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.slide-up {
-  opacity: 0;
-  animation: fadeInUp 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
-}
-
-/* Photo gallery reveal */
-.photo-item-fade {
-  opacity: 0;
-  transform: scale(0.96);
-  animation: photoReveal 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
-}
-@keyframes photoReveal {
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* Hero panel entrance */
-.hero-content .hero-eyebrow { animation: fadeInUp 0.6s 0.1s both; }
-.hero-content .hero-title    { animation: fadeInUp 0.65s 0.2s both; }
-.hero-content .hero-desc     { animation: fadeInUp 0.65s 0.32s both; }
-.hero-content .hero-actions  { animation: fadeInUp 0.65s 0.44s both; }
-.hero-content .hero-trust-strip { animation: fadeInUp 0.65s 0.56s both; }
-
-/* Gold shimmer on hover (buttons) */
-@keyframes goldShimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-/* Pulse ring on floating buttons */
-.floating-btn.wa::before {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid rgba(37,211,102,0.4);
-  animation: pulseRing 2.5s ease-out infinite;
-}
-@keyframes pulseRing {
-  0%   { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-.floating-btn { position: relative; }
-
-/* Quick cat strip fade-in */
-.quick-cat-item { animation: fadeInUp 0.55s ease both; }
-.quick-cat-item:nth-child(1) { animation-delay: 0.05s; }
-.quick-cat-item:nth-child(2) { animation-delay: 0.12s; }
-.quick-cat-item:nth-child(3) { animation-delay: 0.19s; }
-.quick-cat-item:nth-child(4) { animation-delay: 0.26s; }
-
-/* Trust pillars count-up visual pulse */
-@keyframes countPulse {
-  0%,100% { transform: scale(1); }
-  50%      { transform: scale(1.04); }
+.floating-btn {
+  position: relative;
 }
 
 /* ── Accessibility ── */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animated-floral-scene { animation: none !important; background: #0d2218 !important; }
-  #petals-canvas { display: none !important; }
-  .blossom-bubble, .garden-stem { animation: none !important; }
-  .glass-welcome-card, .stagger-card, .photo-item-fade, .slide-up { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .hero-content .hero-eyebrow,
-  .hero-content .hero-title,
-  .hero-content .hero-desc,
-  .hero-content .hero-actions,
-  .hero-content .hero-trust-strip { animation: none !important; opacity: 1 !important; }
+
+  #petals-canvas {
+    display: none !important;
+  }
+
+  .glass-welcome-card,
+  .stagger-card,
+  .photo-item-fade,
+  .slide-up {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

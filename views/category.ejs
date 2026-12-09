@@ -67,8 +67,8 @@
         />
       </div>
 
-      <div style="display:flex; align-items:center; gap:0.75rem;">
-        <span style="font-size:0.85rem; color:var(--text-muted);">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+        <span style="font-size:0.95rem; color:var(--text-muted);">
           <strong><%= totalPhotos %></strong> Photos
         </span>
         <select id="gallery-sort-select" class="sort-select" aria-label="Sort Photos">
@@ -132,17 +132,19 @@
       <div style="text-align:center; padding:5rem 1rem; background:var(--ivory-warm); border-radius:20px; border:1px dashed var(--border-gold); margin:2rem 0;">
         <div style="font-size:3.5rem; margin-bottom:0.85rem;">🌸</div>
         <h3 style="font-family:var(--font-serif); font-size:1.5rem; color:var(--forest-dark); margin-bottom:0.5rem;">No Photos Found</h3>
-        <p style="font-size:0.9rem; color:var(--text-muted); max-width:400px; margin:0 auto 1.5rem; line-height:1.6;">
+        <p style="font-size:1rem; color:var(--text-muted); max-width:400px; margin:0 auto 1.5rem; line-height:1.6;">
           <% if (search) { %>
             No photos match your search for "<%= search %>". Try searching for roses, jasmine, mandapam, or malalu.
           <% } else { %>
             No photos have been uploaded to this collection yet. Check back soon!
           <% } %>
         </p>
-        <% if (search) { %>
-          <a href="/category/<%= category.slug %>" class="btn btn-secondary btn-sm">Clear Search</a>
-        <% } %>
-        <a href="/" class="btn btn-forest btn-sm" style="margin-left:0.5rem;">Back to Collections</a>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center;">
+          <% if (search) { %>
+            <a href="/category/<%= category.slug %>" class="btn btn-secondary btn-sm">Clear Search</a>
+          <% } %>
+          <a href="/" class="btn btn-forest btn-sm">Back to Collections</a>
+        </div>
       </div>
     <% } %>
   </div>

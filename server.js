@@ -10,7 +10,6 @@ const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 
 const { connectDB } = require('./config/db');
-const { seedDatabaseIfEmpty } = require('./services/photoService');
 const { injectGlobals } = require('./middleware/auth');
 
 const authRoutes = require('./routes/authRoutes');
@@ -42,9 +41,6 @@ function setup() {
   if (!setupPromise) {
     setupPromise = (async () => {
       await connectDB();
-      if (process.env.SEED_DEMO_PHOTOS === 'true') {
-        await seedDatabaseIfEmpty();
-      }
     })();
   }
   return setupPromise;
@@ -55,6 +51,7 @@ app.use(async (req, res, next) => {
     await setup();
     next();
   } catch (err) {
+    setupPromise = null; // Allow retry on next request if initial connection failed
     next(err);
   }
 });
